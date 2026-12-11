@@ -94,5 +94,18 @@ for root, _dirs, files in os.walk("img"):
             shutil.copy2(src_f, dst_f); copied += 1
 print("img/: %d file(s) synced to %s/" % (copied, OUT))
 
+# The icons, the web manifest and the OG image sit at the repo root and were
+# never copied anywhere. Every page's head asks for all of them, so every page
+# was serving six 404s, and a shared link had no preview image. Copy them
+# beside the shells.
+ROOT_ASSETS = ["favicon.svg", "favicon.ico", "favicon-16x16.png", "favicon-32x32.png",
+               "apple-touch-icon.png", "icon-192.png", "icon-512.png",
+               "og-image.png", "site.webmanifest", "lp-monogram.svg"]
+missing = [f for f in ROOT_ASSETS if not os.path.exists(f)]
+assert not missing, "root assets missing from the source tree: %s" % ", ".join(missing)
+for f in ROOT_ASSETS:
+    shutil.copy2(f, os.path.join(OUT, f))
+print("root assets: %d file(s) copied to %s/" % (len(ROOT_ASSETS), OUT))
+
 exec(open("shells.py", encoding="utf-8").read())
 shutil.rmtree(stage, ignore_errors=True)
