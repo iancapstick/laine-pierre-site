@@ -1,0 +1,16 @@
+# Netlify builds the site from source on every push to main.
+#
+# build.py needs two things: node, for compiling the .jsx page modules with
+# Babel, and python3, which is already in Netlify's image. Nothing else is
+# installed, and nothing is fetched at build time beyond npm's own packages.
+#
+# --omit=dev keeps Playwright out of the build: it is only used for local
+# screenshot checks, and installing it here would download three browsers
+# on every deploy for no reason.
+
+[build]
+  command  = "npm ci --omit=dev && python3 build.py production"
+  publish  = "deploy"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,129 @@
+(function(){
+/* global React */
+const {
+  Section,
+  H2,
+  Body
+} = window.LPShared;
+const PL = window.LainePierreDesignSystem_d08fe4;
+const {
+  Eyebrow
+} = PL;
+const pLabel = {
+  fontFamily: 'var(--font-mono)',
+  fontSize: '11px',
+  letterSpacing: 'var(--tr-label)',
+  textTransform: 'uppercase',
+  color: 'var(--text-muted)'
+};
+function Block({
+  b
+}) {
+  if (b.h) return /*#__PURE__*/React.createElement(H2, {
+    style: {
+      fontSize: '26px',
+      margin: '44px 0 16px',
+      maxWidth: '30ch'
+    }
+  }, b.h);
+  if (b.list) return /*#__PURE__*/React.createElement("ul", {
+    style: {
+      margin: '14px 0 0',
+      paddingLeft: '20px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '9px'
+    }
+  }, b.list.map((li, i) => /*#__PURE__*/React.createElement("li", {
+    key: i,
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '17px',
+      lineHeight: 1.6,
+      color: 'var(--text-body)',
+      maxWidth: '62ch'
+    }
+  }, li)));
+  if (b.rows) return /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '18px'
+    }
+  }, b.rows.map(([k, v], i) => /*#__PURE__*/React.createElement("div", {
+    key: k,
+    className: "lp-split",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.4fr 1fr',
+      gap: '18px',
+      padding: '13px 0',
+      borderTop: i === 0 ? 'none' : 'var(--bd-hairline)'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: pLabel
+  }, k), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '16px',
+      lineHeight: 1.55,
+      color: 'var(--text-body)'
+    }
+  }, v))));
+  return /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '14px',
+      fontSize: '17px'
+    }
+  }, b.p);
+}
+function PolicyPage({
+  t
+}) {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Section, {
+    pad: 72
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, t.eyebrow), /*#__PURE__*/React.createElement("h1", {
+    className: "lp-h1",
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '48px',
+      lineHeight: 1.05,
+      letterSpacing: '-0.02em',
+      margin: '24px 0 18px',
+      maxWidth: '20ch'
+    }
+  }, t.h1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '19px'
+    }
+  }, t.standfirst), /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...pLabel,
+      marginTop: '22px'
+    }
+  }, t.updated)), /*#__PURE__*/React.createElement(Section, {
+    pad: 64,
+    style: {
+      background: 'var(--surface-card)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: '760px'
+    }
+  }, t.body.map((b, i) => /*#__PURE__*/React.createElement(Block, {
+    key: i,
+    b: b
+  })))));
+}
+function Privacy({
+  c
+}) {
+  return /*#__PURE__*/React.createElement(PolicyPage, {
+    t: c.privacy
+  });
+}
+window.LPPolicy = {
+  Privacy
+};
+})();

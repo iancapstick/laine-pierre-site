@@ -1,0 +1,11 @@
+{
+  "name": "laine-pierre-site",
+  "private": true,
+  "description": "Laine Pierre — lainepierre.com. Built by build.py into deploy/.",
+  "dependencies": {
+    "@babel/standalone": "^8.1.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

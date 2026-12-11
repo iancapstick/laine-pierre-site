@@ -1,0 +1,4166 @@
+/* @ds-bundle: {"format":4,"namespace":"LainePierreDesignSystem_d08fe4","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"Eyebrow","sourcePath":"components/brand/Eyebrow.jsx"},{"name":"PunchGrid","sourcePath":"components/brand/PunchGrid.jsx"},{"name":"Wordmark","sourcePath":"components/brand/Wordmark.jsx"},{"name":"LotTag","sourcePath":"components/data/LotTag.jsx"},{"name":"SpecRow","sourcePath":"components/data/SpecRow.jsx"},{"name":"PullQuote","sourcePath":"components/editorial/PullQuote.jsx"},{"name":"HangTag","sourcePath":"components/product/HangTag.jsx"},{"name":"SwatchCard","sourcePath":"components/product/SwatchCard.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"6111d6cd74fd","components/brand/Eyebrow.jsx":"c8f834fdc1b6","components/brand/PunchGrid.jsx":"9e45f4fee57d","components/brand/Wordmark.jsx":"af4e1154be72","components/data/LotTag.jsx":"e739aec383f9","components/data/SpecRow.jsx":"9ba59cef62fe","components/editorial/PullQuote.jsx":"5a6d336039ea","components/product/HangTag.jsx":"945d5742aa1c","components/product/SwatchCard.jsx":"4cf63ba96220","site/app.jsx":"33e56fbb5728","site/collaborate.jsx":"a2c8dce9b137","site/content.js":"0981953c1b4a","site/endpoints.js":"b182c3aabc6b","site/home.jsx":"9b6e7252a0bf","site/shared.jsx":"cd73ed2c08ea","site/tweaks-panel.jsx":"6591467622ed","site/woolstudy.jsx":"73c4ef3d5baf","slides/slides.jsx":"cea29c01c55b","ui_kits/website/site.jsx":"362b776d987d"},"inlinedExternals":[],"unexposedExports":[]} */
+
+(() => {
+
+const __ds_ns = (window.LainePierreDesignSystem_d08fe4 = window.LainePierreDesignSystem_d08fe4 || {});
+
+const __ds_scope = {};
+
+(__ds_ns.__errors = __ds_ns.__errors || []);
+
+// components/actions/Button.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Laine Pierre — Button
+ * Square-cornered, ink-weighted. No gradients, no glow.
+ */
+function Button({
+  children,
+  variant = 'primary',
+  size = 'md',
+  disabled = false,
+  as = 'button',
+  ...rest
+}) {
+  const sizes = {
+    sm: {
+      padding: '10px 16px',
+      minHeight: '44px',
+      fontSize: 'var(--fs-small)'
+    },
+    md: {
+      padding: '13px 22px',
+      minHeight: '48px',
+      fontSize: 'var(--fs-body)'
+    }
+  };
+  const base = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '8px',
+    fontFamily: 'var(--font-sans)',
+    fontWeight: 'var(--fw-medium)',
+    lineHeight: 1,
+    letterSpacing: '0.01em',
+    borderRadius: 'var(--radius-0)',
+    cursor: disabled ? 'not-allowed' : 'pointer',
+    border: '1.5px solid transparent',
+    transition: 'background var(--dur-fast) var(--ease-mill), color var(--dur-fast) var(--ease-mill), border-color var(--dur-fast) var(--ease-mill)',
+    opacity: disabled ? 0.4 : 1,
+    textDecoration: 'none',
+    ...sizes[size]
+  };
+  const variants = {
+    primary: {
+      background: 'var(--lp-primary)',
+      color: 'var(--lp-paper-white)',
+      borderColor: 'var(--lp-primary)'
+    },
+    secondary: {
+      background: 'transparent',
+      color: 'var(--lp-ink-black)',
+      borderColor: 'var(--lp-ink-black)'
+    },
+    ghost: {
+      background: 'transparent',
+      color: 'var(--lp-primary)',
+      borderColor: 'transparent',
+      padding: size === 'sm' ? '8px 6px' : '12px 8px'
+    }
+  };
+  const Tag = as;
+  const style = {
+    ...base,
+    ...variants[variant]
+  };
+  const onEnter = e => {
+    if (disabled) return;
+    if (variant === 'primary') e.currentTarget.style.background = 'var(--lp-primary-hover)';
+    if (variant === 'secondary') {
+      e.currentTarget.style.background = 'var(--lp-ink-black)';
+      e.currentTarget.style.color = 'var(--lp-paper-white)';
+    }
+    if (variant === 'ghost') e.currentTarget.style.color = 'var(--lp-primary-press)';
+  };
+  const onLeave = e => {
+    if (disabled) return;
+    e.currentTarget.style.background = variants[variant].background;
+    e.currentTarget.style.color = variants[variant].color;
+  };
+  return /*#__PURE__*/React.createElement(Tag, _extends({
+    style: style,
+    disabled: as === 'button' ? disabled : undefined,
+    onMouseEnter: onEnter,
+    onMouseLeave: onLeave
+  }, rest), children);
+}
+Object.assign(__ds_scope, { Button });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/actions/Button.jsx", error: String((e && e.message) || e) }); }
+
+// components/brand/Eyebrow.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Laine Pierre — Eyebrow
+ * Numbered section label in the mono data voice. The "01. A WORKING MILL"
+ * device from the brief.
+ */
+function Eyebrow({
+  index,
+  children,
+  onDark = false,
+  rule = false,
+  ...rest
+}) {
+  const muted = onDark ? 'var(--text-on-dark-muted)' : 'var(--text-muted)';
+  const strong = onDark ? 'var(--text-on-dark)' : 'var(--text-accent)';
+  return /*#__PURE__*/React.createElement("div", _extends({
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '12px',
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--fs-micro)',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      color: muted
+    }
+  }, rest), index != null && /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: strong,
+      fontWeight: 'var(--fw-medium)'
+    }
+  }, index), /*#__PURE__*/React.createElement("span", null, children), rule && /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1,
+      height: '1px',
+      background: onDark ? 'rgba(242,239,232,0.24)' : 'var(--border-hairline)'
+    }
+  }));
+}
+Object.assign(__ds_scope, { Eyebrow });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/brand/Eyebrow.jsx", error: String((e && e.message) || e) }); }
+
+// components/brand/PunchGrid.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Laine Pierre — PunchGrid
+ * The signature identity artifact. Müller-Brockmann's grid and the
+ * Jacquard punch card treated as the same object: a 24-column field,
+ * one cell per warp end. Filled cells = "punched" (hook up).
+ *
+ * The cell is a SQUARE — 12px on a 3px gap, 1px corner radius.
+ * The round hole belongs to the 1804 card. A modern Jacquard file is a
+ * raster of square cells, and the logo is built from the same square, so
+ * the motif is square too. Un-punched cells are a faint tint of the fill,
+ * not an outlined hole: the ground is unwoven, not missing.
+ *
+ * Deterministic from `seed` so a given lot always renders the same.
+ */
+function PunchGrid({
+  columns = 24,
+  rows = 12,
+  seed = 1804,
+  fill = 'var(--lp-selvedge-indigo)',
+  empty = 'rgba(31, 58, 107, 0.09)',
+  cell = 12,
+  gap = 3,
+  radius = 1,
+  showEmptyCells = true,
+  showEmptyDots,
+  ...rest
+}) {
+  const showEmpty = showEmptyDots === undefined ? showEmptyCells : showEmptyDots;
+  // small deterministic PRNG (mulberry32)
+  let s = seed >>> 0;
+  const rnd = () => {
+    s |= 0;
+    s = s + 0x6D2B79F5 | 0;
+    let t = Math.imul(s ^ s >>> 15, 1 | s);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  const total = columns * rows;
+  const cells = Array.from({
+    length: total
+  }, () => rnd() > 0.62);
+  return /*#__PURE__*/React.createElement("div", _extends({
+    role: "img",
+    "aria-label": "Jacquard punch-card pattern",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: `repeat(${columns}, ${cell}px)`,
+      gridAutoRows: `${cell}px`,
+      gap: `${gap}px`,
+      width: 'fit-content'
+    }
+  }, rest), cells.map((on, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    style: {
+      width: cell + 'px',
+      height: cell + 'px',
+      background: on ? fill : showEmpty ? empty : 'transparent',
+      borderRadius: radius + 'px'
+    }
+  })));
+}
+Object.assign(__ds_scope, { PunchGrid });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/brand/PunchGrid.jsx", error: String((e && e.message) || e) }); }
+
+// components/brand/Wordmark.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Laine Pierre — Wordmark
+ * The drawn mark from Brand Assets, Milestone 2/3 (Seiya Shima, 09.14.26):
+ * the cut-stencil "Laine Pierre" wordmark, and the LP monogram for
+ * small-scale use. Both are vector and inherit currentColor, so they
+ * invert on ink and indigo grounds without a second file.
+ *   lockup  — show the subline beneath the mark
+ *   boxed   — rule the subline, the stocked-lockup treatment (default md+)
+ *   mark    — render the LP monogram instead of the full wordmark
+ */
+var __LP_WORDMARK_SVG = "<g transform=\"translate(-243.34 -342.52)\"><path fill-rule=\"evenodd\" d=\"M 923.41 414.94 C 923.79 414.94 924.09 415.22 924.12 415.6 C 924.41 419.05 925.23 422.1 926.59 424.75 C 928.31 428.09 930.66 430.61 933.66 432.33 C 936.65 434.05 940.02 434.91 943.75 434.91 C 947.87 434.91 951.28 434.03 953.98 432.26 C 956.68 430.49 958.66 428.14 959.94 425.19 L 977.91 425.19 C 976.53 429.8 974.27 433.95 971.13 437.63 C 967.99 441.31 964.11 444.21 959.5 446.32 C 954.89 448.43 949.68 449.48 943.89 449.48 C 936.53 449.48 930.05 447.89 924.46 444.7 C 918.86 441.51 914.49 437.02 911.35 431.23 C 908.21 425.44 906.64 418.76 906.64 411.2 C 906.64 403.35 908.19 396.48 911.28 390.59 C 914.37 384.7 918.74 380.09 924.38 376.75 C 930.03 373.41 936.58 371.74 944.04 371.74 C 951.3 371.74 957.64 373.36 963.04 376.6 C 968.43 379.84 972.61 384.18 975.55 389.63 C 978.5 395.08 979.96 401.19 979.96 407.96 L 979.96 411.2 C 979.96 412.38 979.87 413.61 979.67 414.88 L 926.85 414.88 C 926.66 414.88 926.47 414.81 926.34 414.67 C 926.2 414.54 926.13 414.36 926.13 414.16 C 926.13 412.12 926.13 406.3 926.13 404.27 C 926.13 403.87 926.45 403.55 926.85 403.55 C 931.92 403.55 962.15 403.55 962.15 403.55 C 961.95 398.15 960.14 393.9 956.7 390.81 C 953.27 387.72 949 386.17 943.89 386.17 C 940.26 386.17 936.92 387 933.88 388.68 C 930.84 390.34 928.43 392.82 926.66 396.11 C 925.62 398.05 924.89 400.29 924.46 402.83 C 924.4 403.18 924.1 403.43 923.75 403.43 C 922.04 403.43 917.18 403.43 915.34 403.43 C 915.15 403.43 914.97 403.5 914.83 403.64 C 914.7 403.77 914.62 403.96 914.62 404.15 C 914.62 406.21 914.62 412.15 914.62 414.22 C 914.62 414.41 914.7 414.59 914.83 414.73 C 914.97 414.86 915.15 414.94 915.34 414.94 C 917.11 414.94 921.69 414.94 923.41 414.94 Z M 923.41 414.94 \"/><path fill-rule=\"evenodd\" d=\"M 877.04 387.54 C 877.04 387.41 877.07 387.29 877.13 387.19 C 878.89 384.02 881.06 381.3 883.67 379.03 C 886.32 376.72 889.44 374.93 893.02 373.66 C 896.6 372.38 900.55 371.74 904.88 371.74 L 904.88 390.44 L 898.69 390.44 C 895.74 390.44 892.95 390.81 890.3 391.55 C 887.64 392.28 885.36 393.46 883.45 395.08 C 881.54 396.7 880.04 398.91 878.96 401.71 C 877.88 404.5 877.34 408.01 877.34 412.23 L 877.34 447.72 L 859.67 447.72 L 859.67 373.51 L 875.43 373.51 C 875.43 373.51 876.11 379.35 876.36 381.53 C 876.39 381.73 876.32 381.93 876.19 382.09 C 876.05 382.24 875.86 382.33 875.65 382.33 C 873.6 382.33 868.21 382.33 866.25 382.33 C 866.07 382.33 865.88 382.4 865.75 382.54 C 865.61 382.67 865.54 382.86 865.54 383.04 C 865.54 385.11 865.54 391.05 865.54 393.12 C 865.54 393.3 865.61 393.49 865.75 393.62 C 865.88 393.76 866.07 393.83 866.25 393.83 L 876.32 393.83 C 876.72 393.83 877.04 393.51 877.04 393.12 C 877.04 391.64 877.04 388.35 877.04 387.54 Z M 877.04 387.54 \"/><path fill-rule=\"evenodd\" d=\"M 825.95 387.54 C 825.95 387.41 825.98 387.29 826.04 387.19 C 827.79 384.02 829.97 381.3 832.58 379.03 C 835.23 376.72 838.34 374.93 841.93 373.66 C 845.51 372.38 849.46 371.74 853.78 371.74 L 853.78 390.44 L 847.6 390.44 C 844.65 390.44 841.85 390.81 839.2 391.55 C 836.55 392.28 834.27 393.46 832.36 395.08 C 830.44 396.7 828.95 398.91 827.86 401.71 C 826.79 404.5 826.25 408.01 826.25 412.23 L 826.25 447.72 L 808.57 447.72 L 808.57 373.51 L 824.33 373.51 C 824.33 373.51 825.02 379.35 825.27 381.53 C 825.29 381.73 825.23 381.93 825.09 382.09 C 824.96 382.24 824.76 382.33 824.56 382.33 C 822.5 382.33 817.11 382.33 815.16 382.33 C 814.97 382.33 814.79 382.4 814.65 382.54 C 814.52 382.67 814.45 382.86 814.45 383.04 C 814.45 385.11 814.45 391.05 814.45 393.12 C 814.45 393.3 814.52 393.49 814.65 393.62 C 814.79 393.76 814.97 393.83 815.16 393.83 L 825.23 393.83 C 825.63 393.83 825.95 393.51 825.95 393.12 C 825.95 391.64 825.95 388.35 825.95 387.54 Z M 825.95 387.54 \"/><path fill-rule=\"evenodd\" d=\"M 743.04 414.94 C 743.41 414.94 743.72 415.22 743.75 415.6 C 744.04 419.05 744.86 422.1 746.22 424.75 C 747.94 428.09 750.29 430.61 753.29 432.33 C 756.28 434.05 759.64 434.91 763.38 434.91 C 767.5 434.91 770.91 434.03 773.61 432.26 C 776.3 430.49 778.29 428.14 779.57 425.19 L 797.53 425.19 C 796.16 429.8 793.9 433.95 790.76 437.63 C 787.62 441.31 783.74 444.21 779.13 446.32 C 774.52 448.43 769.31 449.48 763.52 449.48 C 756.16 449.48 749.68 447.89 744.09 444.7 C 738.49 441.51 734.12 437.02 730.98 431.23 C 727.84 425.44 726.27 418.76 726.27 411.2 C 726.27 403.35 727.81 396.48 730.91 390.59 C 734 384.7 738.37 380.09 744.01 376.75 C 749.66 373.41 756.21 371.74 763.67 371.74 C 770.93 371.74 777.26 373.36 782.66 376.6 C 788.06 379.84 792.23 384.18 795.18 389.63 C 798.12 395.08 799.59 401.19 799.59 407.96 L 799.59 411.2 C 799.59 412.38 799.5 413.61 799.3 414.88 L 746.47 414.88 C 746.29 414.88 746.1 414.81 745.97 414.67 C 745.83 414.54 745.76 414.36 745.76 414.16 C 745.76 412.12 745.76 406.3 745.76 404.27 C 745.76 403.87 746.08 403.55 746.47 403.55 C 751.55 403.55 781.78 403.55 781.78 403.55 C 781.58 398.15 779.77 393.9 776.33 390.81 C 772.89 387.72 768.62 386.17 763.52 386.17 C 759.89 386.17 756.55 387 753.51 388.68 C 750.46 390.34 748.06 392.82 746.29 396.11 C 745.25 398.05 744.52 400.29 744.09 402.83 C 744.03 403.18 743.73 403.43 743.38 403.43 C 741.66 403.43 736.8 403.43 734.97 403.43 C 734.78 403.43 734.59 403.5 734.46 403.64 C 734.32 403.77 734.25 403.96 734.25 404.15 C 734.25 406.21 734.25 412.15 734.25 414.22 C 734.25 414.41 734.32 414.59 734.46 414.73 C 734.59 414.86 734.78 414.94 734.97 414.94 C 736.74 414.94 741.32 414.94 743.04 414.94 Z M 743.04 414.94 \"/><path fill-rule=\"evenodd\" d=\"M 698 447.72 L 715.67 447.72 L 715.67 373.51 L 698 373.51 Z M 698 447.72 \"/><path fill-rule=\"evenodd\" d=\"M 698 360.18 L 715.67 360.18 L 715.67 342.52 L 698 342.52 Z M 698 360.18 \"/><path fill-rule=\"evenodd\" d=\"M 521.59 414.94 C 521.96 414.94 522.27 415.22 522.3 415.59 C 522.58 419.05 523.4 422.1 524.77 424.75 C 526.48 428.09 528.84 430.61 531.83 432.33 C 534.83 434.05 538.19 434.91 541.92 434.91 C 546.04 434.91 549.45 434.03 552.15 432.26 C 554.85 430.49 556.84 428.14 558.12 425.19 L 576.08 425.19 C 574.71 429.8 572.45 433.95 569.31 437.63 C 566.17 441.31 562.29 444.21 557.68 446.32 C 553.06 448.43 547.86 449.48 542.07 449.48 C 534.7 449.48 528.23 447.89 522.63 444.7 C 517.04 441.51 512.67 437.02 509.53 431.23 C 506.39 425.44 504.82 418.76 504.82 411.2 C 504.82 403.35 506.36 396.48 509.45 390.59 C 512.54 384.7 516.91 380.09 522.56 376.75 C 528.2 373.41 534.75 371.74 542.21 371.74 C 549.48 371.74 555.81 373.36 561.21 376.6 C 566.61 379.84 570.78 384.18 573.73 389.63 C 576.67 395.08 578.14 401.19 578.14 407.96 L 578.14 411.2 C 578.14 412.38 578.04 413.61 577.85 414.88 L 525.01 414.88 C 524.82 414.88 524.64 414.81 524.51 414.68 C 524.38 414.54 524.3 414.36 524.3 414.18 C 524.3 412.14 524.3 406.29 524.3 404.25 C 524.3 403.86 524.62 403.55 525.01 403.55 C 530.06 403.55 560.32 403.55 560.32 403.55 C 560.13 398.15 558.31 393.9 554.88 390.81 C 551.44 387.72 547.17 386.17 542.07 386.17 C 538.44 386.17 535.1 387 532.05 388.68 C 529.01 390.34 526.61 392.82 524.84 396.11 C 523.8 398.05 523.06 400.3 522.63 402.84 C 522.58 403.18 522.28 403.43 521.93 403.43 C 520.22 403.43 515.34 403.43 513.51 403.43 C 513.11 403.43 512.8 403.75 512.8 404.14 C 512.8 406.2 512.8 412.17 512.8 414.23 C 512.8 414.62 513.11 414.94 513.51 414.94 C 515.28 414.94 519.88 414.94 521.59 414.94 Z M 521.59 414.94 \"/><path fill-rule=\"evenodd\" d=\"M 443.12 385.26 C 443.12 385.13 443.15 385 443.22 384.89 C 445.44 381.04 448.5 377.93 452.4 375.57 C 456.62 373.02 461.62 371.74 467.41 371.74 C 473.4 371.74 478.51 372.99 482.73 375.5 C 486.95 378 490.21 381.66 492.52 386.46 C 494.83 391.28 495.98 397.27 495.98 404.43 L 495.98 447.72 L 478.31 447.72 L 478.31 406.05 C 478.31 399.87 476.94 395.11 474.19 391.77 C 471.44 388.43 467.37 386.76 461.97 386.76 C 458.43 386.76 455.27 387.59 452.47 389.26 C 449.67 390.93 447.46 393.36 445.84 396.55 C 444.22 399.74 443.41 403.59 443.41 408.11 L 443.41 447.72 L 425.75 447.72 L 425.75 373.51 L 441.35 373.51 C 441.35 373.51 441.98 379.34 442.21 381.52 C 442.23 381.72 442.17 381.93 442.03 382.08 C 441.89 382.24 441.69 382.33 441.48 382.33 L 432.35 382.33 C 431.94 382.33 431.61 382.65 431.61 383.06 C 431.61 385.13 431.61 391.03 431.61 393.1 C 431.61 393.29 431.69 393.48 431.83 393.62 C 431.96 393.76 432.15 393.83 432.35 393.83 L 442.39 393.83 C 442.58 393.83 442.77 393.76 442.91 393.62 C 443.04 393.48 443.12 393.29 443.12 393.1 Z M 443.12 385.26 \"/><path fill-rule=\"evenodd\" d=\"M 394.97 447.72 L 412.64 447.72 L 412.64 373.51 L 394.97 373.51 Z M 394.97 447.72 \"/><path fill-rule=\"evenodd\" d=\"M 394.97 360.18 L 412.64 360.18 L 412.64 342.52 L 394.97 342.52 Z M 394.97 360.18 \"/><path fill-rule=\"evenodd\" d=\"M 341.82 449.48 C 335.73 449.48 330.68 448.46 326.65 446.39 C 322.62 444.33 319.63 441.58 317.67 438.15 C 315.71 434.71 314.73 430.98 314.73 426.96 C 314.73 422.25 315.93 418.17 318.33 414.74 C 320.74 411.3 324.3 408.62 329.01 406.71 C 333.72 404.8 339.51 403.84 346.38 403.84 L 365.08 403.84 C 365.08 399.91 364.54 396.65 363.46 394.05 C 362.38 391.45 360.71 389.51 358.46 388.23 C 356.2 386.96 353.3 386.32 349.77 386.32 C 345.75 386.32 342.31 387.23 339.46 389.04 C 336.61 390.86 334.85 393.63 334.16 397.36 L 316.79 397.36 C 317.38 392.06 319.14 387.52 322.09 383.74 C 325.03 379.96 328.93 377.02 333.79 374.91 C 338.65 372.8 343.98 371.74 349.77 371.74 C 356.74 371.74 362.68 372.95 367.59 375.35 C 372.49 377.75 376.25 381.19 378.85 385.66 C 381.45 390.12 382.75 395.5 382.75 401.78 L 382.75 447.72 L 367.73 447.72 L 365.96 435.79 C 364.98 437.75 363.73 439.57 362.21 441.24 C 360.69 442.91 358.95 444.36 356.98 445.59 C 355.02 446.81 352.79 447.77 350.29 448.46 C 347.78 449.14 344.96 449.48 341.82 449.48 Z M 363.05 414.63 C 363.05 414.82 362.98 414.99 362.85 415.12 C 362.72 415.25 362.55 415.32 362.36 415.32 C 359.44 415.32 348.3 415.32 348.3 415.32 C 344.86 415.32 342.02 415.77 339.76 416.65 C 337.5 417.54 335.88 418.74 334.9 420.26 C 333.91 421.78 333.43 423.57 333.43 425.63 C 333.43 427.7 333.91 429.46 334.9 430.93 C 335.88 432.41 337.3 433.54 339.17 434.32 C 341.03 435.11 343.24 435.5 345.79 435.5 C 348.64 435.5 351.17 434.98 353.38 433.95 C 355.59 432.92 357.5 431.45 359.12 429.54 C 360.74 427.62 361.99 425.48 362.87 423.13 C 362.94 422.95 363.01 422.77 363.07 422.58 C 363.17 422.3 363.43 422.12 363.73 422.12 C 365.53 422.12 371.77 422.12 373.87 422.12 C 374.05 422.12 374.23 422.05 374.36 421.92 C 374.49 421.79 374.56 421.61 374.56 421.43 C 374.56 419.38 374.56 413.36 374.56 411.3 C 374.56 411.12 374.49 410.95 374.36 410.82 C 374.23 410.69 374.05 410.61 373.87 410.61 L 363.75 410.61 C 363.56 410.61 363.39 410.69 363.26 410.82 C 363.13 410.95 363.05 411.12 363.05 411.3 Z M 363.05 414.63 \"/><path fill-rule=\"evenodd\" d=\"M 626.14 407.81 C 626.14 407.81 631.3 407.81 633.23 407.82 C 633.62 407.82 633.95 408.14 633.95 408.54 C 633.95 412.38 633.95 430.28 633.95 430.28 L 639.3 447.72 L 621.69 447.72 L 616.28 430.28 L 616.28 344.65 L 653.38 344.65 C 661.63 344.65 668.45 346.05 673.85 348.84 C 679.25 351.64 683.27 355.4 685.92 360.11 C 688.57 364.82 689.9 370.22 689.9 376.3 C 689.9 382 688.62 387.23 686.07 391.99 C 683.52 396.75 679.54 400.58 674.14 403.47 C 668.75 406.37 661.82 407.82 653.38 407.82 L 639.18 407.82 C 638.78 407.82 638.46 407.49 638.46 407.1 C 638.46 404.64 638.46 396.57 638.46 394.11 C 638.46 393.71 638.78 393.39 639.18 393.39 C 642.03 393.39 652.35 393.39 652.35 393.39 C 659.32 393.39 664.33 391.84 667.37 388.75 C 670.41 385.66 671.93 381.51 671.93 376.3 C 671.93 370.91 670.41 366.69 667.37 363.64 C 664.33 360.6 659.32 359.08 652.35 359.08 L 633.95 359.08 C 633.95 359.08 633.95 387.73 633.95 392.66 C 633.95 392.85 633.87 393.04 633.73 393.17 C 633.6 393.3 633.42 393.38 633.23 393.38 C 631.3 393.38 626.14 393.38 626.14 393.38 C 625.58 393.38 625.05 393.6 624.65 394 C 624.25 394.4 624.03 394.94 624.03 395.5 L 624.03 405.69 C 624.03 406.25 624.25 406.79 624.65 407.19 C 625.05 407.59 625.58 407.81 626.14 407.81 Z M 626.14 407.81 \"/><path fill-rule=\"evenodd\" d=\"M 275.98 434.41 C 275.98 434.22 276.05 434.04 276.19 433.91 C 276.32 433.77 276.51 433.7 276.7 433.7 L 307.8 433.7 L 307.8 447.54 L 248.69 447.54 L 248.69 361.91 L 243.34 344.46 L 260.93 344.46 L 266.36 361.91 C 266.36 361.91 266.36 416.46 266.36 423.38 C 266.36 423.78 266.04 424.1 265.64 424.1 C 264.72 424.1 263.24 424.1 263.24 424.1 C 262.79 424.1 262.36 424.28 262.04 424.59 C 261.73 424.91 261.55 425.34 261.55 425.79 L 261.55 436.82 C 261.55 437.27 261.73 437.7 262.04 438.02 C 262.36 438.33 262.79 438.51 263.24 438.51 L 274.29 438.51 C 274.74 438.51 275.17 438.33 275.48 438.02 C 275.8 437.7 275.98 437.27 275.98 436.82 Z M 275.98 434.41 \"/></g>";
+var __LP_MONOGRAM_SVG = "<g transform=\"translate(-465.14 -242.16)\"><path fill-rule=\"evenodd\" d=\"M 609.82 447.95 C 609.82 447.95 625.45 447.96 629.02 447.96 C 629.41 447.96 629.74 448.29 629.74 448.68 C 629.74 455.3 629.74 505.31 629.74 505.31 L 643.41 549.84 L 598.45 549.84 L 584.62 505.31 L 584.62 286.69 L 679.36 286.69 C 700.41 286.69 717.83 290.26 731.61 297.41 C 745.39 304.55 755.67 314.14 762.44 326.16 C 769.2 338.2 772.59 351.98 772.59 367.52 C 772.59 382.05 769.33 395.4 762.81 407.55 C 756.3 419.71 746.15 429.48 732.36 436.88 C 718.58 444.27 700.91 447.96 679.36 447.96 L 641.97 447.96 C 641.79 447.96 641.6 447.89 641.46 447.75 C 641.33 447.62 641.25 447.43 641.25 447.25 C 641.25 442.57 641.25 416.52 641.25 411.84 C 641.25 411.45 641.58 411.12 641.97 411.12 C 647.01 411.12 676.73 411.12 676.73 411.12 C 694.52 411.12 707.3 407.18 715.07 399.28 C 722.84 391.39 726.73 380.8 726.73 367.52 C 726.73 353.73 722.84 342.96 715.07 335.19 C 707.3 327.42 694.52 323.53 676.73 323.53 L 629.74 323.53 C 629.74 323.53 629.74 402.02 629.74 410.39 C 629.74 410.79 629.41 411.11 629.02 411.11 C 625.45 411.11 609.82 411.11 609.82 411.11 C 608.39 411.11 607.01 411.68 606 412.69 C 604.98 413.7 604.41 415.08 604.41 416.51 L 604.41 442.54 C 604.41 443.98 604.98 445.35 606 446.36 C 607.01 447.38 608.39 447.95 609.82 447.95 Z M 609.82 447.95 \"/><path fill-rule=\"evenodd\" d=\"M 548.48 470.69 C 548.48 470.5 548.56 470.32 548.7 470.18 C 548.83 470.05 549.01 469.97 549.2 469.97 C 557.23 469.97 629.74 469.97 629.74 469.97 L 629.74 505.31 L 478.81 505.31 L 478.81 286.69 L 465.14 242.16 L 510.07 242.16 L 523.93 286.69 C 523.93 286.69 523.92 433.21 523.92 444.75 C 523.92 445.15 523.6 445.47 523.2 445.47 C 521.24 445.47 515.95 445.47 515.95 445.47 C 514.81 445.47 513.71 445.93 512.91 446.73 C 512.1 447.54 511.64 448.64 511.64 449.78 L 511.64 477.96 C 511.64 479.1 512.1 480.2 512.91 481 C 513.71 481.81 514.81 482.27 515.95 482.27 L 544.17 482.27 C 545.32 482.27 546.41 481.81 547.22 481 C 548.03 480.2 548.48 479.1 548.48 477.96 C 548.48 477.96 548.48 472.65 548.48 470.69 Z M 548.48 470.69 \"/></g>";
+function Wordmark({
+  lockup = true,
+  tagline = false,
+  size = 'md',
+  onDark = false,
+  mark = false,
+  boxed,
+  subline = "Centre for Excellence in Textile Innovation",
+  ...rest
+}) {
+  const scale = {
+    sm: 20,
+    md: 30,
+    lg: 48,
+    xl: 72
+  }[size] || 30;
+  const fg = onDark ? 'var(--text-on-dark)' : 'var(--text-strong)';
+  const muted = onDark ? 'var(--text-on-dark-muted)' : 'var(--text-muted)';
+  const isBoxed = boxed === undefined ? size !== 'sm' : boxed;
+  const glyph = mark ? __LP_MONOGRAM_SVG : __LP_WORDMARK_SVG;
+  const vb = mark ? "0 0 307.45 307.68" : "0 0 736.63 106.97";
+  return /*#__PURE__*/React.createElement("div", _extends({
+    style: {
+      display: 'inline-flex',
+      flexDirection: 'column',
+      alignItems: 'flex-start',
+      gap: isBoxed ? '10px' : '6px'
+    }
+  }, rest), /*#__PURE__*/React.createElement("svg", {
+    viewBox: vb,
+    role: "img",
+    "aria-label": "Laine Pierre",
+    focusable: "false",
+    style: {
+      height: scale + 'px',
+      width: 'auto',
+      display: 'block',
+      color: fg,
+      fill: 'currentColor',
+      overflow: 'visible'
+    },
+    dangerouslySetInnerHTML: { __html: glyph }
+  }), lockup && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-stamp)',
+      fontWeight: 700,
+      fontSize: Math.max(11, Math.round(scale * 0.32)) + 'px',
+      lineHeight: 1.35,
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: isBoxed ? fg : muted,
+      border: isBoxed ? '1.5px solid currentColor' : 'none',
+      padding: isBoxed ? '7px 12px' : 0,
+      display: 'block'
+    }
+  }, subline), tagline && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-stamp)',
+      fontWeight: 700,
+      fontSize: Math.max(11, Math.round(scale * 0.34)) + 'px',
+      color: onDark ? 'var(--text-on-dark)' : 'var(--text-accent)',
+      marginTop: '2px'
+    }
+  }, "Digital Weaving Mill \xB7 Val-des-Sources, Qu\xE9bec"));
+}
+Object.assign(__ds_scope, { Wordmark });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/brand/Wordmark.jsx", error: String((e && e.message) || e) }); }
+
+// components/data/LotTag.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Laine Pierre — LotTag
+ * Monospaced data chip for lot numbers, batch codes, fibre spec.
+ * The operational typography is the decoration.
+ */
+function LotTag({
+  label,
+  value,
+  tone = 'default',
+  ...rest
+}) {
+  const tones = {
+    default: {
+      bg: 'transparent',
+      fg: 'var(--lp-ink-70)',
+      bd: 'var(--border-hairline)'
+    },
+    indigo: {
+      bg: 'transparent',
+      fg: 'var(--lp-selvedge-indigo)',
+      bd: 'var(--lp-selvedge-indigo)'
+    },
+    solid: {
+      bg: 'var(--lp-selvedge-indigo)',
+      fg: 'var(--lp-paper-white)',
+      bd: 'var(--lp-selvedge-indigo)'
+    },
+    onDark: {
+      bg: 'transparent',
+      fg: 'var(--lp-paper-white)',
+      bd: 'rgba(242,239,232,0.4)'
+    }
+  };
+  const t = tones[tone] || tones.default;
+  return /*#__PURE__*/React.createElement("span", _extends({
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '8px',
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--fs-data)',
+      letterSpacing: 'var(--tr-data)',
+      fontVariantNumeric: 'tabular-nums',
+      textTransform: 'uppercase',
+      padding: '4px 9px',
+      border: '1px solid',
+      borderColor: t.bd,
+      background: t.bg,
+      color: t.fg,
+      borderRadius: 'var(--radius-0)',
+      lineHeight: 1.2,
+      whiteSpace: 'nowrap'
+    }
+  }, rest), label && /*#__PURE__*/React.createElement("span", {
+    style: {
+      opacity: 0.55,
+      fontWeight: 'var(--fw-medium)'
+    }
+  }, label), /*#__PURE__*/React.createElement("span", null, value));
+}
+Object.assign(__ds_scope, { LotTag });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/data/LotTag.jsx", error: String((e && e.message) || e) }); }
+
+// components/data/SpecRow.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Laine Pierre — SpecRow
+ * A single line of a weave draft / spec sheet: label on the left,
+ * mono value on the right, hairline rule between rows.
+ */
+function SpecRow({
+  label,
+  value,
+  onDark = false,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("div", _extends({
+    style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      justifyContent: 'space-between',
+      gap: '24px',
+      padding: '11px 0',
+      borderBottom: onDark ? '1px solid rgba(242,239,232,0.16)' : 'var(--bd-hairline)'
+    }
+  }, rest), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--fs-micro)',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      color: onDark ? 'var(--text-on-dark-muted)' : 'var(--text-muted)'
+    }
+  }, label), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--fs-data)',
+      letterSpacing: 'var(--tr-data)',
+      fontVariantNumeric: 'tabular-nums',
+      textAlign: 'right',
+      color: onDark ? 'var(--text-on-dark)' : 'var(--text-strong)'
+    }
+  }, value));
+}
+Object.assign(__ds_scope, { SpecRow });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/data/SpecRow.jsx", error: String((e && e.message) || e) }); }
+
+// components/editorial/PullQuote.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Laine Pierre — PullQuote
+ * Editorial serif, used sparingly for manifesto lines and honouree
+ * quotes. High-contrast serif, tight leading, mono attribution.
+ */
+function PullQuote({
+  children,
+  attribution,
+  source,
+  onDark = false,
+  ...rest
+}) {
+  const strong = onDark ? 'var(--text-on-dark)' : 'var(--text-strong)';
+  const muted = onDark ? 'var(--text-on-dark-muted)' : 'var(--text-muted)';
+  return /*#__PURE__*/React.createElement("figure", _extends({
+    style: {
+      margin: 0,
+      maxWidth: '30ch',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '18px'
+    }
+  }, rest), /*#__PURE__*/React.createElement("blockquote", {
+    style: {
+      margin: 0,
+      fontFamily: 'var(--font-serif)',
+      fontWeight: 'var(--fw-regular)',
+      fontSize: 'var(--fs-h2)',
+      lineHeight: 1.2,
+      letterSpacing: '-0.015em',
+      color: strong,
+      textWrap: 'balance'
+    }
+  }, children), (attribution || source) && /*#__PURE__*/React.createElement("figcaption", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '3px'
+    }
+  }, attribution && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--fs-micro)',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      color: strong
+    }
+  }, attribution), source && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--fs-micro)',
+      letterSpacing: 'var(--tr-data)',
+      color: muted
+    }
+  }, source)));
+}
+Object.assign(__ds_scope, { PullQuote });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/editorial/PullQuote.jsx", error: String((e && e.message) || e) }); }
+
+// components/product/HangTag.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Laine Pierre — HangTag
+ * The stamped hang-tag. American-Typewriter voice, punched hole,
+ * a name, the honouree's quote, and the lot data. Reads like it was
+ * typed on a real machine in a real office.
+ */
+function HangTag({
+  name,
+  quote,
+  attribution,
+  fibre = '100% Québec wool',
+  lot = 'LP-0001',
+  width = 220,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("div", _extends({
+    style: {
+      width: width + 'px',
+      background: 'var(--lp-paper-white)',
+      border: 'var(--bd-strong)',
+      borderRadius: 'var(--radius-0)',
+      padding: '20px 18px 16px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '14px',
+      position: 'relative'
+    }
+  }, rest), /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      top: '12px',
+      left: '50%',
+      transform: 'translateX(-50%)',
+      width: '13px',
+      height: '13px',
+      borderRadius: 'var(--radius-pill)',
+      border: '1.5px solid var(--lp-ink-black)',
+      background: 'var(--surface-card)'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: '10px'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: '2px'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 'var(--fw-medium)',
+      fontSize: '15px',
+      letterSpacing: '0.04em',
+      textTransform: 'uppercase'
+    }
+  }, "LAINE PIERRE"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '9px',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)'
+    }
+  }, "Digital Weaving Mill")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: 'var(--bd-hairline)',
+      borderBottom: 'var(--bd-hairline)',
+      padding: '12px 0',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-stamp)',
+      fontSize: '34px',
+      color: 'var(--text-accent)',
+      lineHeight: 1
+    }
+  }, name)), quote && /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-serif)',
+      fontStyle: 'italic',
+      fontSize: '13px',
+      lineHeight: 1.45,
+      color: 'var(--text-strong)',
+      margin: 0,
+      textAlign: 'center'
+    }
+  }, "\u201C", quote, "\u201D", attribution && /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'block',
+      fontStyle: 'normal',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '9px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)',
+      marginTop: '8px'
+    }
+  }, "\u2014 ", attribution)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '9px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)',
+      marginTop: '2px'
+    }
+  }, /*#__PURE__*/React.createElement("span", null, fibre), /*#__PURE__*/React.createElement("span", null, lot)));
+}
+Object.assign(__ds_scope, { HangTag });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/product/HangTag.jsx", error: String((e && e.message) || e) }); }
+
+// components/product/SwatchCard.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/**
+ * Laine Pierre — SwatchCard
+ * A Series One fabric swatch: the woven field, the first-name plate,
+ * who she was, and the fibre/lot data. The card is square-cornered
+ * with a hairline border; the swatch carries the punch-card grid.
+ */
+function SwatchCard({
+  name,
+  who,
+  dates,
+  fibre = '100% QC WOOL',
+  lot,
+  swatchColor = 'var(--lp-selvedge-indigo)',
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("div", _extends({
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      width: '260px',
+      background: 'var(--surface-card)',
+      border: 'var(--bd-hairline)',
+      borderRadius: 'var(--radius-0)'
+    }
+  }, rest), /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: '180px',
+      background: swatchColor,
+      backgroundImage: 'repeating-linear-gradient(0deg, rgba(242,239,232,0.10) 0 1px, transparent 1px 9px), repeating-linear-gradient(90deg, rgba(21,22,26,0.14) 0 1px, transparent 1px 9px)',
+      position: 'relative'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      top: '10px',
+      left: '10px',
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--fs-micro)',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      color: 'rgba(242,239,232,0.82)'
+    }
+  }, fibre)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '16px 16px 18px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      justifyContent: 'space-between',
+      gap: '10px'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-stamp)',
+      fontSize: '26px',
+      color: 'var(--text-strong)',
+      lineHeight: 1
+    }
+  }, name), lot && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--fs-data)',
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-muted)'
+    }
+  }, lot)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '6px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '2px'
+    }
+  }, who && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: 'var(--fs-small)',
+      color: 'var(--text-body)'
+    }
+  }, who), dates && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--fs-micro)',
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-muted)'
+    }
+  }, dates))));
+}
+Object.assign(__ds_scope, { SwatchCard });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/product/SwatchCard.jsx", error: String((e && e.message) || e) }); }
+
+// site/app.jsx
+try { (() => {
+/* global React */
+const {
+  useState,
+  useEffect
+} = React;
+const {
+  Nav,
+  Footer
+} = window.LPShared;
+const {
+  Home
+} = window.LPHome;
+const {
+  Collaborate
+} = window.LPCollaborate;
+const {
+  WoolStudy
+} = window.LPWoolStudy;
+const CONTENT = window.LPContent;
+const {
+  useTweaks,
+  TweaksPanel,
+  TweakSection,
+  TweakSlider,
+  TweakColor
+} = window;
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "seriesNameSize": 40,
+  "heroCols": 15,
+  "brandBlue": "#1F3A6B"
+} /*EDITMODE-END*/;
+const HASH = {
+  '#/': 'home',
+  '#/collaborate': 'collaborate',
+  '#/canadian-wool-study': 'wool-study'
+};
+const PATH = {
+  home: '#/',
+  collaborate: '#/collaborate',
+  'wool-study': '#/canadian-wool-study'
+};
+function App() {
+  const [route, setRoute] = useState(HASH[window.location.hash] || 'home');
+  const [lang, setLangState] = useState(() => localStorage.getItem('lp_lang') || 'en');
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const c = CONTENT[lang];
+  const go = r => {
+    setRoute(r);
+    window.location.hash = PATH[r];
+    window.scrollTo(0, 0);
+  };
+  const setLang = l => {
+    setLangState(l);
+    localStorage.setItem('lp_lang', l);
+    document.documentElement.lang = l;
+  };
+  useEffect(() => {
+    const onHash = () => setRoute(HASH[window.location.hash] || 'home');
+    window.addEventListener('hashchange', onHash);
+    document.documentElement.lang = lang;
+    return () => window.removeEventListener('hashchange', onHash);
+  }, [lang]);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--surface-page)',
+      minHeight: '100vh',
+      '--lp-selvedge-indigo': t.brandBlue
+    }
+  }, /*#__PURE__*/React.createElement(Nav, {
+    route: route,
+    go: go,
+    c: c,
+    lang: lang,
+    setLang: setLang
+  }), /*#__PURE__*/React.createElement("div", {
+    key: lang
+  }, route === 'home' && /*#__PURE__*/React.createElement(Home, {
+    c: c,
+    go: go,
+    t: t
+  }), route === 'collaborate' && /*#__PURE__*/React.createElement(Collaborate, {
+    c: c
+  }), route === 'wool-study' && /*#__PURE__*/React.createElement(WoolStudy, {
+    c: c
+  })), /*#__PURE__*/React.createElement(Footer, {
+    c: c
+  }), /*#__PURE__*/React.createElement(TweaksPanel, null, /*#__PURE__*/React.createElement(TweakSection, {
+    label: "Series One"
+  }), /*#__PURE__*/React.createElement(TweakSlider, {
+    label: "Name size",
+    value: t.seriesNameSize,
+    min: 26,
+    max: 64,
+    unit: "px",
+    onChange: v => setTweak('seriesNameSize', v)
+  }), /*#__PURE__*/React.createElement(TweakSection, {
+    label: "Hero"
+  }), /*#__PURE__*/React.createElement(TweakSlider, {
+    label: "Punch-card density",
+    value: t.heroCols,
+    min: 10,
+    max: 20,
+    unit: " cols",
+    onChange: v => setTweak('heroCols', v)
+  }), /*#__PURE__*/React.createElement(TweakSection, {
+    label: "Brand"
+  }), /*#__PURE__*/React.createElement(TweakColor, {
+    label: "Brand blue",
+    value: t.brandBlue,
+    options: ['#1F3A6B', '#2C4F8F', '#14203C'],
+    onChange: v => setTweak('brandBlue', v)
+  })));
+}
+window.LPApp = {
+  App
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "site/app.jsx", error: String((e && e.message) || e) }); }
+
+// site/collaborate.jsx
+try { (() => {
+/* global React */
+const {
+  useState
+} = React;
+const {
+  Section,
+  H2,
+  Body,
+  Field,
+  Confirmation
+} = window.LPShared;
+const CH = window.LainePierreDesignSystem_d08fe4;
+const {
+  Button,
+  Eyebrow
+} = CH;
+function Collaborate({
+  c
+}) {
+  const t = c.collaborate;
+  const [f, setF] = useState({
+    name: '',
+    email: '',
+    studio: '',
+    about: '',
+    project: '',
+    timeline: ''
+  });
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const set = k => e => setF({
+    ...f,
+    [k]: e.target.value
+  });
+  const valid = f.name && f.email && f.about && f.project;
+  const submit = async () => {
+    if (!valid || busy) return;
+    setBusy(true);
+    await window.LP_submitFormspree(window.LP_ENDPOINTS.FORMSPREE_COLLABORATE, {
+      _subject: 'Collaborate enquiry — ' + f.name,
+      name: f.name,
+      email: f.email,
+      studio: f.studio,
+      about: f.about,
+      project: f.project,
+      timeline: f.timeline
+    });
+    setBusy(false);
+    setSent(true);
+  };
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Section, {
+    pad: 72
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, t.eyebrow), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '58px',
+      lineHeight: 1.02,
+      letterSpacing: '-0.025em',
+      margin: '24px 0 20px'
+    }
+  }, t.h1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '20px'
+    }
+  }, t.intro), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '20px',
+      marginTop: '14px',
+      color: 'var(--text-strong)'
+    }
+  }, t.introLine2)), /*#__PURE__*/React.createElement(Section, {
+    dark: true,
+    pad: 80
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    onDark: true,
+    rule: true
+  }, t.whatLabel), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '28px'
+    }
+  }, t.services.map(([lead, rest], i) => /*#__PURE__*/React.createElement("div", {
+    key: lead,
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '48px 1fr',
+      gap: '24px',
+      padding: '22px 0',
+      borderTop: '1px solid rgba(242,239,232,0.2)'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '12px',
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-on-dark-muted)',
+      paddingTop: '4px'
+    }
+  }, String(i + 1).padStart(2, '0')), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark-muted)',
+      fontSize: '17px'
+    }
+  }, /*#__PURE__*/React.createElement("strong", {
+    style: {
+      color: 'var(--text-on-dark)',
+      fontWeight: 600
+    }
+  }, lead), rest)))), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark-muted)',
+      marginTop: '32px',
+      fontSize: '16px'
+    }
+  }, t.b2b)), /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.8fr 1.2fr',
+      gap: '56px',
+      alignItems: 'start'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "\u2192",
+    rule: true
+  }, t.formLabel)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: 'var(--bd-hairline)',
+      background: 'var(--surface-card)',
+      padding: '36px'
+    }
+  }, sent ? /*#__PURE__*/React.createElement(Confirmation, {
+    title: t.confirmTitle,
+    body: t.confirmBody
+  }) : /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '20px'
+    }
+  }, /*#__PURE__*/React.createElement(Field, {
+    label: t.fields.name,
+    required: true,
+    value: f.name,
+    onChange: set('name')
+  }), /*#__PURE__*/React.createElement(Field, {
+    label: t.fields.email,
+    required: true,
+    type: "email",
+    value: f.email,
+    onChange: set('email')
+  }), /*#__PURE__*/React.createElement(Field, {
+    label: t.fields.studio,
+    value: f.studio,
+    onChange: set('studio')
+  }), /*#__PURE__*/React.createElement(Field, {
+    label: t.fields.about,
+    required: true,
+    type: "select",
+    value: f.about,
+    onChange: set('about'),
+    options: t.fields.aboutOptions,
+    selectLabel: c.common.select
+  }), /*#__PURE__*/React.createElement(Field, {
+    label: t.fields.project,
+    required: true,
+    type: "textarea",
+    rows: 4,
+    value: f.project,
+    onChange: set('project'),
+    placeholder: t.fields.projectPlaceholder,
+    helper: t.fields.projectHelper
+  }), /*#__PURE__*/React.createElement(Field, {
+    label: t.fields.timeline,
+    type: "select",
+    value: f.timeline,
+    onChange: set('timeline'),
+    options: t.fields.timelineOptions,
+    selectLabel: c.common.select
+  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    disabled: !valid || busy,
+    onClick: submit
+  }, busy ? '…' : t.submit)))))));
+}
+window.LPCollaborate = {
+  Collaborate
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "site/collaborate.jsx", error: String((e && e.message) || e) }); }
+
+// site/content.js
+try { (() => {
+/* Laine Pierre holding site — bilingual content (EN / FR).
+   EN body copy is VERBATIM from the approved website-copy document.
+   FR is a translation of the same, pending native review.
+   window.LPContent[lang] feeds every page. Keep en/fr structurally aligned. */
+
+const YESNO_EN = ['No', 'Yes'];
+const YESNO_FR = ['Non', 'Oui'];
+const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'];
+const en = {
+  code: 'EN',
+  common: {
+    select: 'Select…',
+    back: '← Back',
+    next: 'Next →',
+    stepOf: (n, t) => `Step ${n} / ${t}`
+  },
+  nav: {
+    overview: 'Overview',
+    collaborate: 'Collaborate',
+    woolStudy: 'Canadian Wool Study',
+    cta: 'Work with us'
+  },
+  footer: {
+    region: 'Val-des-Sources, Québec',
+    address: '50 rue Doyon, Val-des-Sources QC J1T 1H7',
+    badges: ['100% Canadian wool', '100% woman-owned', '100% made in Canada']
+  },
+  home: {
+    eyebrow: 'Centre for Excellence in Textile Innovation',
+    h1: 'We are weaving something new.',
+    heroBody: 'Laine Pierre is a centre for excellence in textile innovation in Val-des-Sources, Québec. Ours is the only digital Jacquard woolen loom running at this scale in North America.',
+    badges: ['100% Canadian wool', '100% woman-owned', '100% made in Canada'],
+    ctaWork: 'Work with us →',
+    ctaStudy: 'The Canadian Wool Study →',
+    mill: {
+      label: 'The Mill',
+      paras: ["Canada produces 1.6 million kilograms of wool a year. Almost none of it is spun, woven, and finished here at premium scale. That's the gap this mill was built to close.", 'The loom weaves three hundred centimetres wide, driven by three thousand, five hundred and forty (3,540) individually addressable Jacquard hooks. Around it sit an on-site spinning line, a finishing lab, and a near-zero-waste loop where even loom trim gets re-spun into second-generation yarn. Sheep to blanket, one building, one province.', "We work B2B, mostly with people in design and textiles: studios, brands, hospitality buyers, and the researchers and producers rebuilding Canada's wool supply chain."]
+    },
+    research: {
+      label: 'Our Research',
+      intro: 'Production is half of what happens at Laine Pierre. The other half is R&D.',
+      body: "We prototype finishing techniques for Quebec's textile sector, including water and temperature finishing developed with TechniTextile Québec. We run breed-specific trials on Canadian wool — Shetland, Border Leicester, Dorset, Romanov, Cheviot and F1 Canadian breedstock — to learn what each fibre can do on industrial equipment. And we keep a warp on the loom reserved for experiments.",
+      provText: "Every textile that leaves our building is traceable to the breed, the farm, and the mill. We call it provenance as product. You'll see more of it soon: the first standing collection names each fabric after a woman who changed how textiles are made or read.",
+      names: ['Ada.', 'Anni.', 'Sheila.', 'Susan.', 'Nell.'],
+      seriesContext: 'Each fabric in the first standing collection is named for a historic woman who shaped how cloth is made and read — figures in weaving, fibre art, and textile science.',
+      signupLabel: 'Be the first to know',
+      signupPlaceholder: 'Email address',
+      signupCta: 'Notify me',
+      signupConfirm: "You're on the list. We'll write the moment the first collection launches."
+    },
+    liz: {
+      label: 'Liz Pead',
+      bio1: "Liz has spent thirty years in Canadian textiles. She holds diplomas in fabric surface design and weaving from the New Brunswick College of Craft and Design and a BFA from OCAD University, where she took the OCAD Medal in Painting and Drawing exploring the intersection of textiles and painting using oil paint and recycled hockey gear. Liz is the first woman ever certified as a BONAS Jacquard mechanic, trained at Picanol and Vandewiele in Belgium — the same makers whose machines run on the Val-des-Sources mill floor. She has held residencies in Iceland and at Batoche for Parks Canada; her work has been featured in The New York Times and sits in collections from the Canadian Embassy in Iceland to the University of Toronto, The Donovan Collection and several corporate collections in Toronto.",
+      quote: 'Her works reflect a contemporary take on the traditional.',
+      quoteAttr: 'Canadian Art Junkie',
+      quoteSource: 'canadianartjunkie.com',
+      afterQuote: 'She consults on fibre selection, technical properties, and production feasibility for anyone who is serious about Canadian wool.',
+      solera: 'Even her wool dyeing uses a Solera type technique that is as concerned with sophisticated colours as it is with the conservation of water.'
+    },
+    closing: {
+      h2: 'The loom is running.',
+      body: "If you're building something in textiles and Canadian wool should be part of it, talk to us now, while the calendar is still open.",
+      ctaCollab: 'Collaborate →',
+      ctaStudy: 'Canadian Wool Study →'
+    }
+  },
+  collaborate: {
+    eyebrow: 'Collaborate',
+    h1: 'Bring us the problem.',
+    intro: 'Some arrive with an image they want woven. Others arrive with a harder question — will wool survive this finishing process, or can a 25-unit run actually be produced domestically?',
+    introLine2: "Either way, you're in the right place.",
+    whatLabel: 'What happens here',
+    services: [['Woven development', ' — your design, developed and woven on digital Jacquard at 300cm. Blankets, throws, scarves, shawls, upholstery cloth. Editions from 20 units, each fully traceable by breed, farm, and the mill.'], ['Textile R&D', ' — prototyping, breed-specific fibre trials, and finishing experiments on production equipment, not lab benches.'], ['Wool consulting', ' — Liz advises on fibre selection, technical properties, sourcing, and production feasibility. Thirty years of wool knowledge, available by the hour.'], ['Artist collaborations', ' — limited editions woven from your work, with your name on the label.'], ['Hospitality & white-label', " — co-branded and private-label programs for hotels, lodges, and camps. Wool passes fire codes untreated; synthetics don't."]],
+    b2b: 'We work B2B only. Retailers are asking for traceable Canadian product right now; we\u2019re the only mill of this kind making it. If you\u2019re in design or textiles and \u201Csmall batch, Canadian supply chain, technically unusual\u201D describes your project, we should talk.',
+    formLabel: 'Start the conversation',
+    fields: {
+      name: 'Name',
+      email: 'Email',
+      studio: 'Studio / company',
+      about: 'This is about',
+      aboutOptions: ['Weaving a design', 'R&D or prototyping', 'Wool consulting', 'Hospitality or white-label', 'Not sure yet'],
+      project: 'The project',
+      projectPlaceholder: 'What are you trying to make — or find out?',
+      projectHelper: 'Two sentences is enough. NDAs are fine; be vague if you need to.',
+      timeline: 'Timeline',
+      timelineOptions: ['This quarter', 'This year', 'Exploring']
+    },
+    submit: 'Send to the mill',
+    confirmTitle: 'Received.',
+    confirmBody: 'Your note goes to Liz directly. Expect a reply within a few business days.'
+  },
+  woolStudy: {
+    eyebrow: 'The Canadian Wool Study',
+    h1: 'Every breed in Canada. One loom.',
+    intro1: 'Canada raises over 800,000 sheep and produces 1.6 million kilograms of wool a year, yet almost none of it is spun, woven, and finished domestically at premium scale. Nobody has systematically documented what that wool can do. The Canadian Wool Study is our attempt to fix both.',
+    intro2: 'Laine Pierre operates as a working laboratory for Canadian wool research. We\u2019re conducting a breed study to map the characteristics of Canadian wool across breeds and regions — building a data set that will let us identify which fleeces perform best for specific end uses: rug weaving, semi-worsted fabric, woolen blankets, warp yarns, weft yarns, and more. Part of the study is also investigating terroir — whether the influence of land, climate, and region on fibre produces measurable differences between flocks of the same breed raised in different parts of the country.',
+    howLabel: 'How it works, in brief',
+    how: ["You send a skirted sample of 3–5 kg from a single animal — a snapshot of that sheep's life at a particular moment in time. Scoured is greatly appreciated; we can't accept unskirted fleece.", 'In return, Laine Pierre sends a small selection of finished wool products — yarn, roving, or similar — roughly equal in value to your shipping cost. Direct shipping reimbursement available on request.', "Your data joins the Canadian wool data set, breed by breed. This form isn't a test — there are no wrong answers."],
+    notProducer: 'Not a producer? Designers, buyers, and researchers are routed to the Collaborate form.',
+    formLabel: 'Producer welcome form',
+    submit: 'Join the study',
+    confirmBody: "Thank you for your contribution to Canadian wool research. Every submission is reviewed by Liz and assigned a submission number. You'll hear from us within a week with sample shipping instructions. Questions? Call the mill: (819) 346-1949.",
+    uploadPrompt: 'Drag files here or click to upload',
+    uploadSub: 'Photos may be the only breed-ID guide — the more, the better.',
+    photoShots: ['Sheep on pasture', 'Skirted fleece', 'Side view', 'Fleece close-up', 'Staple detail', 'Face / head detail'],
+    steps: [{
+      title: 'Producer information',
+      fields: [{
+        label: 'Producer name',
+        required: true
+      }, {
+        label: 'Farm name',
+        required: true
+      }, {
+        label: 'Province',
+        required: true,
+        type: 'select',
+        options: PROVINCES
+      }, {
+        label: 'Region'
+      }, {
+        label: 'Postal code',
+        required: true
+      }, {
+        label: 'Email',
+        required: true,
+        type: 'email'
+      }, {
+        label: 'Phone'
+      }, {
+        label: 'Website'
+      }, {
+        label: 'Social handle'
+      }]
+    }, {
+      title: 'The flock',
+      fields: [{
+        label: 'Breeds',
+        type: 'textarea',
+        rows: 3,
+        placeholder: 'Breed / heads / kg per fleece / total kg greasy / end use',
+        helper: 'One row per breed. Not sure of the breed? The photos step can help us identify it.'
+      }, {
+        label: 'Lineage & flock history',
+        type: 'textarea',
+        rows: 2
+      }, {
+        label: 'Primary flock purpose',
+        type: 'select',
+        options: ['Wool', 'Meat', 'Dual purpose', 'Breeding stock', 'Other']
+      }]
+    }, {
+      title: 'Breeding & lambing',
+      fields: [{
+        label: 'Lambing schedule',
+        placeholder: 'e.g. Spring, single annual'
+      }, {
+        label: 'Accelerated program',
+        type: 'select',
+        options: YESNO_EN
+      }, {
+        label: 'Accelerated cycle',
+        placeholder: 'If yes — describe the cycle'
+      }, {
+        label: 'Other notes',
+        type: 'textarea',
+        rows: 2
+      }]
+    }, {
+      title: 'The wool',
+      fields: [{
+        label: 'Shearing frequency & seasons'
+      }, {
+        label: 'Which clip this represents'
+      }, {
+        label: 'Shearing dates'
+      }, {
+        label: 'Staple length',
+        placeholder: 'cm'
+      }, {
+        label: 'Micron range',
+        placeholder: 'µm'
+      }, {
+        label: 'Coats used',
+        type: 'select',
+        options: YESNO_EN
+      }, {
+        label: 'Fleece condition at delivery',
+        type: 'select',
+        options: ['Skirted & scoured', 'Skirted, greasy', 'Lightly skirted']
+      }, {
+        label: 'Known issues',
+        placeholder: 'VM, cotting, staining…'
+      }, {
+        label: 'Notes',
+        type: 'textarea',
+        rows: 2
+      }]
+    }, {
+      title: 'Husbandry',
+      fields: [{
+        label: 'Feeding & pasture',
+        type: 'textarea',
+        rows: 2
+      }, {
+        label: 'Supplementary feeds',
+        type: 'select',
+        options: YESNO_EN
+      }, {
+        label: 'Mineral supplementation',
+        placeholder: 'Y/N + reason'
+      }, {
+        label: 'Climate conditions'
+      }]
+    }, {
+      title: 'End use & market interest',
+      helper: 'Research only — not soliciting processing work.',
+      fields: [{
+        label: 'Suited end uses',
+        type: 'checks',
+        options: ['Rug weaving', 'Semi-worsted fabric', 'Woolen blankets', 'Warp yarns', 'Weft yarns', 'Felting', 'Knitting yarn', 'Other']
+      }, {
+        label: 'Other thoughts',
+        type: 'textarea',
+        rows: 2
+      }, {
+        label: 'Product & market suggestions',
+        type: 'textarea',
+        rows: 2
+      }]
+    }, {
+      title: 'Sample & pricing research',
+      fields: [{
+        label: 'Compensation preference',
+        type: 'select',
+        options: ['Finished wool products (yarn / roving)', 'Shipping reimbursement', 'Either']
+      }, {
+        label: 'Current fleece price',
+        placeholder: 'Optional · $/kg'
+      }, {
+        label: 'Lowest fleece price',
+        placeholder: 'Optional · $/kg'
+      }, {
+        label: 'Ideal fleece price',
+        placeholder: 'Optional · $/kg'
+      }, {
+        label: 'Pricing context',
+        type: 'textarea',
+        rows: 2
+      }, {
+        label: 'Delivery method',
+        type: 'select',
+        options: ['Ship to mill', 'Drop off', 'Arrange pickup']
+      }, {
+        label: 'Logistics notes',
+        type: 'textarea',
+        rows: 2
+      }]
+    }, {
+      title: 'Photos',
+      type: 'upload'
+    }]
+  }
+};
+const fr = {
+  code: 'FR',
+  common: {
+    select: 'Choisir…',
+    back: '← Retour',
+    next: 'Suivant →',
+    stepOf: (n, t) => `Étape ${n} / ${t}`
+  },
+  nav: {
+    overview: 'Aperçu',
+    collaborate: 'Collaborer',
+    woolStudy: 'Étude de la laine canadienne',
+    cta: 'Travailler avec nous'
+  },
+  footer: {
+    region: 'Val-des-Sources, Québec',
+    address: '50 rue Doyon, Val-des-Sources QC J1T 1H7',
+    badges: ['100% laine canadienne', '100% détenue par une femme', '100% fait au Canada']
+  },
+  home: {
+    eyebrow: "Centre d'excellence en innovation textile",
+    h1: 'Nous tissons quelque chose de neuf.',
+    heroBody: "Laine Pierre est un centre d'excellence en innovation textile à Val-des-Sources, au Québec. Le nôtre est le seul métier Jacquard numérique pour la laine fonctionnant à cette échelle en Amérique du Nord.",
+    badges: ['100% laine canadienne', '100% détenue par une femme', '100% fait au Canada'],
+    ctaWork: 'Travailler avec nous →',
+    ctaStudy: "L'Étude de la laine canadienne →",
+    mill: {
+      label: 'Le Moulin',
+      paras: ["Le Canada produit 1,6 million de kilogrammes de laine par année. Presque rien n'est filé, tissé et fini ici à une échelle haut de gamme. C'est l'écart que ce moulin a été bâti pour combler.", 'Le métier tisse trois cents centimètres de largeur, entraîné par trois mille cinq cent quarante (3 540) crochets Jacquard adressables individuellement. Autour se trouvent une ligne de filage sur place, un laboratoire de finition et une boucle presque zéro déchet où même les retailles du métier sont refilées en fil de deuxième génération. Du mouton à la couverture, un bâtiment, une province.', "Nous travaillons en B2B, surtout avec des gens du design et du textile : studios, marques, acheteurs en hôtellerie, ainsi que les chercheurs et producteurs qui reconstruisent la chaîne d'approvisionnement de la laine canadienne."]
+    },
+    research: {
+      label: 'Notre Recherche',
+      intro: "La production, c'est la moitié de ce qui se passe chez Laine Pierre. L'autre moitié, c'est la R&D.",
+      body: "Nous prototypons des techniques de finition pour le secteur textile québécois, dont la finition à l'eau et à la température développée avec TechniTextile Québec. Nous menons des essais par race sur la laine canadienne — Shetland, Border Leicester, Dorset, Romanov, Cheviot et croisements F1 canadiens — pour découvrir ce que chaque fibre peut faire sur de l'équipement industriel. Et nous gardons une chaîne sur le métier réservée aux expériences.",
+      provText: "Chaque textile qui quitte notre bâtiment est traçable jusqu'à la race, la ferme et le moulin. Nous appelons cela la provenance comme produit. Vous en verrez bientôt davantage : la première collection permanente nomme chaque tissu d'après une femme qui a changé la façon dont les textiles sont faits ou lus.",
+      names: ['Ada.', 'Anni.', 'Sheila.', 'Susan.', 'Nell.'],
+      seriesContext: 'Chaque tissu de la première collection permanente porte le nom d\u2019une femme marquante qui a façonné notre manière de faire et de lire le tissu \u2014 des figures du tissage, de l\u2019art de la fibre et de la science textile.',
+      signupLabel: 'Soyez informé en primeur',
+      signupPlaceholder: 'Adresse courriel',
+      signupCta: 'Me prévenir',
+      signupConfirm: 'Vous êtes sur la liste. Nous vous écrirons dès le lancement de la première collection.'
+    },
+    liz: {
+      label: 'Liz Pead',
+      bio1: "Liz a passé trente ans dans le textile canadien. Elle détient des diplômes en design de surface textile et en tissage du New Brunswick College of Craft and Design ainsi qu'un BFA de l'Université OCAD, où elle a reçu la médaille OCAD en peinture et dessin, explorant l'intersection du textile et de la peinture avec de la peinture à l'huile et de l'équipement de hockey recyclé. Liz est la première femme jamais certifiée comme mécanicienne Jacquard BONAS, formée chez Picanol et Vandewiele en Belgique — les mêmes fabricants dont les machines tournent sur le plancher du moulin de Val-des-Sources. Elle a réalisé des résidences en Islande et à Batoche pour Parcs Canada; son travail a été présenté dans le New York Times et figure dans des collections allant de l'ambassade du Canada en Islande à l'Université de Toronto, à la Collection Donovan et à plusieurs collections corporatives à Toronto.",
+      quote: 'Ses œuvres offrent une relecture contemporaine de la tradition.',
+      quoteAttr: 'Canadian Art Junkie',
+      quoteSource: 'canadianartjunkie.com',
+      afterQuote: "Elle offre des conseils sur la sélection des fibres, les propriétés techniques et la faisabilité de production pour quiconque prend au sérieux la laine canadienne.",
+      solera: "Même sa teinture de la laine utilise une technique de type Solera aussi soucieuse de couleurs raffinées que de la conservation de l'eau."
+    },
+    closing: {
+      h2: 'Le métier tourne.',
+      body: 'Si vous bâtissez quelque chose dans le textile et que la laine canadienne devrait en faire partie, parlez-nous maintenant, pendant que le calendrier est encore ouvert.',
+      ctaCollab: 'Collaborer →',
+      ctaStudy: 'Étude de la laine canadienne →'
+    }
+  },
+  collaborate: {
+    eyebrow: 'Collaborer',
+    h1: 'Apportez-nous le problème.',
+    intro: "Certains arrivent avec une image qu'ils veulent tisser. D'autres arrivent avec une question plus ardue — la laine survivra-t-elle à ce procédé de finition, ou une série de 25 unités peut-elle vraiment être produite ici?",
+    introLine2: 'Dans les deux cas, vous êtes au bon endroit.',
+    whatLabel: 'Ce qui se passe ici',
+    services: [['Développement tissé', " — votre design, développé et tissé sur Jacquard numérique à 300 cm. Couvertures, jetés, foulards, châles, tissu d'ameublement. Éditions à partir de 20 unités, chacune entièrement traçable par race, ferme et moulin."], ['R&D textile', " — prototypage, essais de fibres par race et expériences de finition sur de l'équipement de production, pas des paillasses de labo."], ['Conseil en laine', " — Liz conseille sur la sélection des fibres, les propriétés techniques, l'approvisionnement et la faisabilité de production. Trente ans de savoir sur la laine, offerts à l'heure."], ['Collaborations d\u2019artistes', ' — éditions limitées tissées à partir de votre œuvre, avec votre nom sur l\u2019étiquette.'], ['Hôtellerie et marque blanche', ' — programmes co-marqués et en marque privée pour hôtels, pourvoiries et camps. La laine respecte les codes de feu sans traitement; pas les synthétiques.']],
+    b2b: 'Nous travaillons en B2B seulement. Les détaillants réclament du produit canadien traçable en ce moment; nous sommes le seul moulin du genre à en faire. Si vous êtes en design ou en textile et que \u00AB petite série, chaîne d\u2019approvisionnement canadienne, techniquement inhabituel \u00BB décrit votre projet, on devrait se parler.',
+    formLabel: 'Amorcer la conversation',
+    fields: {
+      name: 'Nom',
+      email: 'Courriel',
+      studio: 'Studio / entreprise',
+      about: 'Il s\u2019agit de',
+      aboutOptions: ['Tisser un design', 'R&D ou prototypage', 'Conseil en laine', 'Hôtellerie ou marque blanche', 'Pas encore certain'],
+      project: 'Le projet',
+      projectPlaceholder: 'Qu\u2019essayez-vous de créer — ou de découvrir?',
+      projectHelper: 'Deux phrases suffisent. Les ententes de confidentialité sont bienvenues; restez vague au besoin.',
+      timeline: 'Échéancier',
+      timelineOptions: ['Ce trimestre', 'Cette année', 'En exploration']
+    },
+    submit: 'Envoyer au moulin',
+    confirmTitle: 'Reçu.',
+    confirmBody: 'Votre message va directement à Liz. Attendez-vous à une réponse en quelques jours ouvrables.'
+  },
+  woolStudy: {
+    eyebrow: 'L\u2019Étude de la laine canadienne',
+    h1: 'Chaque race au Canada. Un seul métier.',
+    intro1: "Le Canada élève plus de 800 000 moutons et produit 1,6 million de kilogrammes de laine par année, pourtant presque rien n'est filé, tissé et fini au pays à une échelle haut de gamme. Personne n'a documenté systématiquement ce que cette laine peut faire. L'Étude de la laine canadienne est notre tentative de corriger les deux.",
+    intro2: "Laine Pierre fonctionne comme un laboratoire vivant pour la recherche sur la laine canadienne. Nous menons une étude des races pour cartographier les caractéristiques de la laine canadienne à travers les races et les régions — en bâtissant un jeu de données qui nous permettra de déterminer quelles toisons performent le mieux pour des usages précis : tissage de tapis, tissu semi-peigné, couvertures de laine, fils de chaîne, fils de trame, et plus encore. Une partie de l'étude examine aussi le terroir — si l'influence du sol, du climat et de la région sur la fibre produit des différences mesurables entre des troupeaux d'une même race élevés dans différentes parties du pays.",
+    howLabel: 'Comment ça marche, en bref',
+    how: ["Vous envoyez un échantillon écharné de 3 à 5 kg d'un seul animal — un instantané de la vie de ce mouton à un moment précis. La laine lavée est très appréciée; nous ne pouvons accepter de toison non écharnée.", "En retour, Laine Pierre envoie une petite sélection de produits de laine finis — fil, mèche ou similaire — d'une valeur à peu près égale à vos frais d'expédition. Remboursement direct des frais d'expédition offert sur demande.", "Vos données rejoignent le jeu de données de la laine canadienne, race par race. Ce formulaire n'est pas un test — il n'y a pas de mauvaises réponses."],
+    notProducer: 'Pas producteur? Les designers, acheteurs et chercheurs sont dirigés vers le formulaire Collaborer.',
+    formLabel: 'Formulaire d\u2019accueil des producteurs',
+    submit: 'Rejoindre l\u2019étude',
+    confirmBody: 'Merci de votre contribution à la recherche sur la laine canadienne. Chaque soumission est révisée par Liz et reçoit un numéro de soumission. Vous aurez de nos nouvelles d\u2019ici une semaine avec les instructions d\u2019expédition de l\u2019échantillon. Des questions? Appelez le moulin : (819) 346-1949.',
+    uploadPrompt: 'Glissez les fichiers ici ou cliquez pour téléverser',
+    uploadSub: 'Les photos sont parfois le seul guide d\u2019identification de la race — plus il y en a, mieux c\u2019est.',
+    photoShots: ['Mouton au pâturage', 'Toison écharnée', 'Vue de côté', 'Gros plan de la toison', 'Détail du brin', 'Détail de la tête'],
+    steps: [{
+      title: 'Renseignements sur le producteur',
+      fields: [{
+        label: 'Nom du producteur',
+        required: true
+      }, {
+        label: 'Nom de la ferme',
+        required: true
+      }, {
+        label: 'Province',
+        required: true,
+        type: 'select',
+        options: PROVINCES
+      }, {
+        label: 'Région'
+      }, {
+        label: 'Code postal',
+        required: true
+      }, {
+        label: 'Courriel',
+        required: true,
+        type: 'email'
+      }, {
+        label: 'Téléphone'
+      }, {
+        label: 'Site web'
+      }, {
+        label: 'Réseaux sociaux'
+      }]
+    }, {
+      title: 'Le troupeau',
+      fields: [{
+        label: 'Races',
+        type: 'textarea',
+        rows: 3,
+        placeholder: 'Race / têtes / kg par toison / kg total en suint / usage',
+        helper: 'Une ligne par race. Vous ne connaissez pas la race? L\u2019étape des photos peut nous aider à l\u2019identifier.'
+      }, {
+        label: 'Lignée et historique du troupeau',
+        type: 'textarea',
+        rows: 2
+      }, {
+        label: 'Vocation principale du troupeau',
+        type: 'select',
+        options: ['Laine', 'Viande', 'Double usage', 'Reproduction', 'Autre']
+      }]
+    }, {
+      title: 'Reproduction et agnelage',
+      fields: [{
+        label: 'Calendrier d\u2019agnelage',
+        placeholder: 'p. ex. printemps, une fois par an'
+      }, {
+        label: 'Programme accéléré',
+        type: 'select',
+        options: YESNO_FR
+      }, {
+        label: 'Cycle accéléré',
+        placeholder: 'Si oui — décrivez le cycle'
+      }, {
+        label: 'Autres notes',
+        type: 'textarea',
+        rows: 2
+      }]
+    }, {
+      title: 'La laine',
+      fields: [{
+        label: 'Fréquence et saisons de tonte'
+      }, {
+        label: 'Quelle tonte cela représente'
+      }, {
+        label: 'Dates de tonte'
+      }, {
+        label: 'Longueur de brin',
+        placeholder: 'cm'
+      }, {
+        label: 'Plage de microns',
+        placeholder: 'µm'
+      }, {
+        label: 'Manteaux utilisés',
+        type: 'select',
+        options: YESNO_FR
+      }, {
+        label: 'État de la toison à la livraison',
+        type: 'select',
+        options: ['Écharnée et lavée', 'Écharnée, en suint', 'Légèrement écharnée']
+      }, {
+        label: 'Problèmes connus',
+        placeholder: 'MV, feutrage, taches…'
+      }, {
+        label: 'Notes',
+        type: 'textarea',
+        rows: 2
+      }]
+    }, {
+      title: 'Élevage',
+      fields: [{
+        label: 'Alimentation et pâturage',
+        type: 'textarea',
+        rows: 2
+      }, {
+        label: 'Aliments supplémentaires',
+        type: 'select',
+        options: YESNO_FR
+      }, {
+        label: 'Supplément minéral',
+        placeholder: 'O/N + raison'
+      }, {
+        label: 'Conditions climatiques'
+      }]
+    }, {
+      title: 'Usage final et intérêt marché',
+      helper: 'Recherche seulement — nous ne sollicitons pas de travail de transformation.',
+      fields: [{
+        label: 'Usages finaux adaptés',
+        type: 'checks',
+        options: ['Tissage de tapis', 'Tissu semi-peigné', 'Couvertures de laine', 'Fils de chaîne', 'Fils de trame', 'Feutrage', 'Fil à tricoter', 'Autre']
+      }, {
+        label: 'Autres réflexions',
+        type: 'textarea',
+        rows: 2
+      }, {
+        label: 'Suggestions de produits et de marché',
+        type: 'textarea',
+        rows: 2
+      }]
+    }, {
+      title: 'Échantillon et recherche de prix',
+      fields: [{
+        label: 'Préférence de compensation',
+        type: 'select',
+        options: ['Produits de laine finis (fil / mèche)', 'Remboursement des frais', 'L\u2019un ou l\u2019autre']
+      }, {
+        label: 'Prix actuel de la toison',
+        placeholder: 'Facultatif · $/kg'
+      }, {
+        label: 'Prix le plus bas de la toison',
+        placeholder: 'Facultatif · $/kg'
+      }, {
+        label: 'Prix idéal de la toison',
+        placeholder: 'Facultatif · $/kg'
+      }, {
+        label: 'Contexte de prix',
+        type: 'textarea',
+        rows: 2
+      }, {
+        label: 'Mode de livraison',
+        type: 'select',
+        options: ['Expédier au moulin', 'Déposer', 'Organiser une cueillette']
+      }, {
+        label: 'Notes logistiques',
+        type: 'textarea',
+        rows: 2
+      }]
+    }, {
+      title: 'Photos',
+      type: 'upload'
+    }]
+  }
+};
+window.LPContent = {
+  en,
+  fr
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "site/content.js", error: String((e && e.message) || e) }); }
+
+// site/endpoints.js
+try { (() => {
+/* ============================================================
+   Laine Pierre — form + list endpoints
+   ------------------------------------------------------------
+   Secret Agents infrastructure (for now). To point at Liz's own
+   accounts later, change ONLY the three strings below.
+
+   • FORMSPREE_*  — https://formspree.io  → form ID from the form's
+     "Integration" tab. Endpoint looks like  https://formspree.io/f/abc1234
+   • BUTTONDOWN_USER — https://buttondown.com  → your account username.
+     The embed endpoint is client-side-safe (no API key exposed).
+   ============================================================ */
+window.LP_ENDPOINTS = {
+  // Collaborate enquiry form
+  FORMSPREE_COLLABORATE: 'https://formspree.io/f/mwvdgwjz',
+  FORMSPREE_ANNI: 'https://formspree.io/f/xrpbpedy',
+  // Canadian Wool Study intake form (same form for now; distinguished by _subject)
+  FORMSPREE_WOOLSTUDY: 'https://formspree.io/f/xdekeajj',
+  // Series One "be the first to know" list
+  BUTTONDOWN_USER: 'LainePierre'
+};
+
+/* POST a plain object to a Formspree form. Resolves true on success. */
+window.LP_submitFormspree = async function (endpoint, data) {
+  if (!endpoint || endpoint.indexOf('REPLACE') !== -1) {
+    console.warn('[LP] Formspree endpoint not configured — logging payload instead:', data);
+    return true; // let the UI confirm in mock mode
+  }
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(data)
+    });
+    return res.ok;
+  } catch (e) {
+    console.error('[LP] Formspree submit failed', e);
+    return false;
+  }
+};
+
+/* Subscribe an email to the Buttondown list via the embed endpoint. */
+window.LP_subscribeButtondown = async function (email, meta) {
+  const user = window.LP_ENDPOINTS.BUTTONDOWN_USER;
+  if (!user || user === 'REPLACE') {
+    console.warn('[LP] Buttondown user not configured — logging instead:', email, meta);
+    return true;
+  }
+  try {
+    const body = new FormData();
+    body.append('email', email);
+    if (meta && meta.tag) body.append('tag', meta.tag);
+    const res = await fetch('https://buttondown.com/api/emails/embed-subscribe/' + user, {
+      method: 'POST',
+      body,
+      mode: 'no-cors' // embed endpoint is opaque; assume success if it doesn't throw
+    });
+    return true;
+  } catch (e) {
+    console.error('[LP] Buttondown subscribe failed', e);
+    return false;
+  }
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "site/endpoints.js", error: String((e && e.message) || e) }); }
+
+// site/home.jsx
+try { (() => {
+/* global React */
+const {
+  useState
+} = React;
+const {
+  Section,
+  H2,
+  Body
+} = window.LPShared;
+const H = window.LainePierreDesignSystem_d08fe4;
+const {
+  Button,
+  PunchGrid,
+  Eyebrow,
+  LotTag,
+  PullQuote
+} = H;
+const labelLight = {
+  fontFamily: 'var(--font-mono)',
+  fontSize: '11px',
+  letterSpacing: 'var(--tr-label)',
+  textTransform: 'uppercase',
+  color: 'var(--text-muted)'
+};
+function SeriesSignup({
+  r
+}) {
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const valid = /.+@.+\..+/.test(email);
+  const submit = async e => {
+    e.preventDefault();
+    if (!valid || busy) return;
+    setBusy(true);
+    await window.LP_subscribeButtondown(email, {
+      tag: 'series-one'
+    });
+    setBusy(false);
+    setSent(true);
+  };
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    style: labelLight
+  }, r.signupLabel), sent ? /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '16px',
+      lineHeight: 1.5,
+      color: 'var(--text-accent)',
+      margin: '10px 0 0'
+    }
+  }, r.signupConfirm) : /*#__PURE__*/React.createElement("form", {
+    onSubmit: submit,
+    style: {
+      display: 'flex',
+      gap: '10px',
+      marginTop: '12px'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "email",
+    value: email,
+    onChange: e => setEmail(e.target.value),
+    placeholder: r.signupPlaceholder,
+    onFocus: e => {
+      e.target.style.borderColor = 'var(--lp-selvedge-indigo)';
+    },
+    onBlur: e => {
+      e.target.style.borderColor = 'var(--border-hairline)';
+    },
+    style: {
+      flex: 1,
+      minWidth: 0,
+      boxSizing: 'border-box',
+      padding: '11px 13px',
+      border: 'var(--bd-hairline)',
+      borderRadius: 0,
+      background: 'var(--surface-page)',
+      fontFamily: 'var(--font-sans)',
+      fontSize: '15px',
+      color: 'var(--text-strong)',
+      outline: 'none'
+    }
+  }), /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    as: "button",
+    type: "submit",
+    disabled: !valid || busy
+  }, busy ? '…' : r.signupCta)));
+}
+function SeriesSection({
+  r,
+  nameSize
+}) {
+  return /*#__PURE__*/React.createElement(Section, {
+    indigo: true,
+    pad: 80
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1.05fr 0.95fr',
+      gap: '64px',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    onDark: true,
+    rule: true
+  }, "Series One \xB7 Coming soon"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: '4px 26px',
+      margin: '26px 0 24px'
+    }
+  }, r.names.map(n => /*#__PURE__*/React.createElement("span", {
+    key: n,
+    style: {
+      fontFamily: 'var(--font-stamp)',
+      fontSize: (nameSize || 40) + 'px',
+      lineHeight: 1.05,
+      color: 'var(--lp-paper-white)'
+    }
+  }, n))), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark-muted)',
+      maxWidth: '44ch'
+    }
+  }, r.seriesContext)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--surface-card)',
+      padding: '34px 34px 36px',
+      boxShadow: 'var(--shadow-crate)'
+    }
+  }, /*#__PURE__*/React.createElement(SeriesSignup, {
+    r: r
+  }))));
+}
+function CtaButton({
+  children,
+  onClick,
+  kind
+}) {
+  const base = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontFamily: 'var(--font-sans)',
+    fontWeight: 500,
+    fontSize: '17px',
+    letterSpacing: '0.01em',
+    padding: '14px 26px',
+    border: '1.5px solid var(--lp-paper-white)',
+    borderRadius: 0,
+    cursor: 'pointer',
+    transition: 'background var(--dur-fast) var(--ease-mill), color var(--dur-fast) var(--ease-mill)'
+  };
+  const solid = {
+    background: 'var(--lp-paper-white)',
+    color: 'var(--lp-selvedge-indigo)'
+  };
+  const outline = {
+    background: 'transparent',
+    color: 'var(--lp-paper-white)'
+  };
+  const rest = kind === 'solid' ? solid : outline;
+  const enter = e => {
+    if (kind === 'solid') {
+      e.currentTarget.style.background = 'transparent';
+      e.currentTarget.style.color = 'var(--lp-paper-white)';
+    } else {
+      e.currentTarget.style.background = 'var(--lp-paper-white)';
+      e.currentTarget.style.color = 'var(--lp-selvedge-indigo)';
+    }
+  };
+  const leave = e => {
+    e.currentTarget.style.background = rest.background;
+    e.currentTarget.style.color = rest.color;
+  };
+  return /*#__PURE__*/React.createElement("button", {
+    onClick: onClick,
+    onMouseEnter: enter,
+    onMouseLeave: leave,
+    style: {
+      ...base,
+      ...rest
+    }
+  }, children);
+}
+function Home({
+  c,
+  go,
+  t
+}) {
+  const h = c.home;
+  const tw = t || {};
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Section, {
+    pad: 80
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1.15fr 0.85fr',
+      gap: '56px',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, h.eyebrow), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '64px',
+      lineHeight: 1.0,
+      letterSpacing: '-0.025em',
+      margin: '26px 0 22px',
+      textWrap: 'balance'
+    }
+  }, h.h1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '20px'
+    }
+  }, h.heroBody), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '10px',
+      flexWrap: 'wrap',
+      margin: '26px 0 32px'
+    }
+  }, h.badges.map(b => /*#__PURE__*/React.createElement(LotTag, {
+    key: b,
+    value: b,
+    tone: "indigo"
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '14px',
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    onClick: () => go('collaborate')
+  }, h.ctaWork), /*#__PURE__*/React.createElement(Button, {
+    variant: "secondary",
+    onClick: () => go('wool-study')
+  }, h.ctaStudy))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(PunchGrid, {
+    seed: 1804,
+    columns: tw.heroCols || 15,
+    rows: 13,
+    cell: 17,
+    gap: 6
+  })))), /*#__PURE__*/React.createElement(Section, {
+    dark: true
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.42fr 1fr',
+      gap: '56px',
+      alignItems: 'start'
+    }
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    onDark: true,
+    index: "01.",
+    rule: true
+  }, h.mill.label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '20px'
+    }
+  }, h.mill.paras.map((p, i) => /*#__PURE__*/React.createElement(Body, {
+    key: i,
+    style: {
+      color: i === 0 ? 'var(--text-on-dark)' : 'var(--text-on-dark-muted)',
+      fontSize: i === 0 ? '22px' : '17px',
+      lineHeight: i === 0 ? 1.5 : 1.6
+    }
+  }, p))))), /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.42fr 1fr',
+      gap: '56px',
+      alignItems: 'start'
+    }
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "02.",
+    rule: true
+  }, h.research.label), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(H2, {
+    style: {
+      fontSize: '30px',
+      maxWidth: '20ch'
+    }
+  }, h.research.intro), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '20px'
+    }
+  }, h.research.body), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '18px'
+    }
+  }, h.research.provText)))), /*#__PURE__*/React.createElement(SeriesSection, {
+    r: h.research,
+    nameSize: tw.seriesNameSize
+  }), /*#__PURE__*/React.createElement(Section, {
+    style: {
+      background: 'var(--surface-card)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.42fr 1fr',
+      gap: '56px',
+      alignItems: 'start'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "03.",
+    rule: true
+  }, h.liz.label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '28px'
+    }
+  }, /*#__PURE__*/React.createElement(PullQuote, {
+    attribution: h.liz.quoteAttr,
+    source: h.liz.quoteSource
+  }, h.liz.quote))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Body, null, h.liz.bio1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '18px'
+    }
+  }, h.liz.afterQuote), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '18px',
+      fontStyle: 'italic',
+      color: 'var(--text-strong)'
+    }
+  }, h.liz.solera)))), /*#__PURE__*/React.createElement(Section, {
+    indigo: true,
+    pad: 80
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      textAlign: 'center',
+      gap: '20px'
+    }
+  }, /*#__PURE__*/React.createElement(H2, {
+    style: {
+      fontSize: '46px'
+    }
+  }, h.closing.h2), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark)',
+      maxWidth: '52ch',
+      fontSize: '19px'
+    }
+  }, h.closing.body), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '14px',
+      marginTop: '10px',
+      flexWrap: 'wrap',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(CtaButton, {
+    kind: "outline",
+    onClick: () => go('collaborate')
+  }, h.closing.ctaCollab), /*#__PURE__*/React.createElement(CtaButton, {
+    kind: "solid",
+    onClick: () => go('wool-study')
+  }, h.closing.ctaStudy)))));
+}
+window.LPHome = {
+  Home
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "site/home.jsx", error: String((e && e.message) || e) }); }
+
+// site/shared.jsx
+try { (() => {
+/* global React */
+const LP = window.LainePierreDesignSystem_d08fe4;
+const {
+  Button,
+  Wordmark,
+  PunchGrid,
+  Eyebrow,
+  LotTag,
+  SpecRow,
+  PullQuote
+} = LP;
+const MAXW = 1080;
+const PAGE = 'var(--surface-page)';
+const INK = 'var(--surface-ink)';
+
+/* ---------- layout ---------- */
+function Section({
+  children,
+  dark,
+  indigo,
+  style,
+  pad = 96
+}) {
+  const bg = indigo ? 'var(--surface-indigo)' : dark ? INK : PAGE;
+  const fg = dark || indigo ? 'var(--text-on-dark)' : 'var(--text-strong)';
+  return /*#__PURE__*/React.createElement("section", {
+    style: {
+      background: bg,
+      color: fg,
+      padding: pad + 'px 40px',
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: MAXW,
+      margin: '0 auto'
+    }
+  }, children));
+}
+function H2({
+  children,
+  style
+}) {
+  return /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '40px',
+      lineHeight: 1.05,
+      letterSpacing: '-0.02em',
+      margin: 0,
+      textWrap: 'balance',
+      ...style
+    }
+  }, children);
+}
+function Body({
+  children,
+  style
+}) {
+  return /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '18px',
+      lineHeight: 1.6,
+      color: 'inherit',
+      margin: 0,
+      maxWidth: '64ch',
+      ...style
+    }
+  }, children);
+}
+
+/* ---------- nav ---------- */
+const ROUTES = [['home', 'overview'], ['collaborate', 'collaborate'], ['wool-study', 'woolStudy']];
+function LangToggle({
+  lang,
+  setLang
+}) {
+  const opt = (code, val) => /*#__PURE__*/React.createElement("button", {
+    onClick: () => setLang(val),
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-data)',
+      cursor: 'pointer',
+      background: 'transparent',
+      border: 'none',
+      padding: '2px 4px',
+      color: lang === val ? 'var(--text-accent)' : 'var(--text-muted)',
+      fontWeight: lang === val ? 600 : 400
+    }
+  }, code);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      border: 'var(--bd-hairline)',
+      padding: '3px 4px'
+    }
+  }, opt('EN', 'en'), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'var(--border-hairline)'
+    }
+  }, "/"), opt('FR', 'fr'));
+}
+function Nav({
+  route,
+  go,
+  c,
+  lang,
+  setLang
+}) {
+  return /*#__PURE__*/React.createElement("header", {
+    style: {
+      position: 'sticky',
+      top: 0,
+      zIndex: 20,
+      background: 'rgba(242,239,232,0.9)',
+      backdropFilter: 'blur(8px)',
+      borderBottom: 'var(--bd-hairline)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: MAXW,
+      margin: '0 auto',
+      padding: '16px 40px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: '20px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      cursor: 'pointer'
+    },
+    onClick: () => go('home')
+  }, /*#__PURE__*/React.createElement(Wordmark, {
+    size: "sm",
+    lockup: true
+  })), /*#__PURE__*/React.createElement("nav", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '24px'
+    }
+  }, ROUTES.map(([id, key]) => /*#__PURE__*/React.createElement("a", {
+    key: id,
+    onClick: () => go(id),
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      cursor: 'pointer',
+      color: route === id ? 'var(--text-accent)' : 'var(--text-muted)',
+      borderBottom: '1.5px solid ' + (route === id ? 'var(--lp-selvedge-indigo)' : 'transparent'),
+      paddingBottom: '3px'
+    }
+  }, c.nav[key])), /*#__PURE__*/React.createElement(LangToggle, {
+    lang: lang,
+    setLang: setLang
+  }), /*#__PURE__*/React.createElement(Button, {
+    size: "sm",
+    variant: "primary",
+    onClick: () => go('collaborate')
+  }, c.nav.cta))));
+}
+
+/* ---------- footer ---------- */
+function Footer({
+  c
+}) {
+  return /*#__PURE__*/React.createElement("footer", {
+    style: {
+      background: INK,
+      color: 'var(--text-on-dark)',
+      padding: '56px 40px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: MAXW,
+      margin: '0 auto',
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: '32px',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start'
+    }
+  }, /*#__PURE__*/React.createElement(Wordmark, {
+    size: "md",
+    lockup: true,
+    onDark: true
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '12px',
+      lineHeight: 1.8,
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-on-dark-muted)',
+      textAlign: 'right'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, c.footer.region), /*#__PURE__*/React.createElement("div", null, c.footer.address), /*#__PURE__*/React.createElement("div", null, c.footer.phone))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: MAXW,
+      margin: '36px auto 0',
+      paddingTop: '20px',
+      borderTop: '1px solid rgba(242,239,232,0.16)',
+      display: 'flex',
+      gap: '10px',
+      flexWrap: 'wrap'
+    }
+  }, c.footer.badges.map(b => /*#__PURE__*/React.createElement(LotTag, {
+    key: b,
+    value: b,
+    tone: "onDark"
+  }))));
+}
+
+/* ---------- form primitives ---------- */
+const fieldWrap = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '7px'
+};
+const labelStyle = {
+  fontFamily: 'var(--font-mono)',
+  fontSize: '11px',
+  letterSpacing: 'var(--tr-label)',
+  textTransform: 'uppercase',
+  color: 'var(--text-muted)'
+};
+const controlStyle = {
+  width: '100%',
+  boxSizing: 'border-box',
+  padding: '11px 13px',
+  border: 'var(--bd-hairline)',
+  borderRadius: 0,
+  background: 'var(--surface-card)',
+  fontFamily: 'var(--font-sans)',
+  fontSize: '15px',
+  color: 'var(--text-strong)',
+  outline: 'none'
+};
+function Field({
+  label,
+  required,
+  type = 'text',
+  options,
+  placeholder,
+  helper,
+  rows,
+  value,
+  onChange,
+  selectLabel
+}) {
+  const onFocus = e => {
+    e.target.style.borderColor = 'var(--lp-selvedge-indigo)';
+  };
+  const onBlur = e => {
+    e.target.style.borderColor = 'var(--border-hairline)';
+  };
+  let control;
+  if (type === 'select') {
+    control = /*#__PURE__*/React.createElement("select", {
+      style: controlStyle,
+      value: value,
+      onChange: onChange,
+      onFocus: onFocus,
+      onBlur: onBlur
+    }, /*#__PURE__*/React.createElement("option", {
+      value: ""
+    }, selectLabel || 'Select…'), options.map(o => /*#__PURE__*/React.createElement("option", {
+      key: o,
+      value: o
+    }, o)));
+  } else if (type === 'textarea') {
+    control = /*#__PURE__*/React.createElement("textarea", {
+      rows: rows || 3,
+      style: {
+        ...controlStyle,
+        resize: 'vertical'
+      },
+      placeholder: placeholder,
+      value: value,
+      onChange: onChange,
+      onFocus: onFocus,
+      onBlur: onBlur
+    });
+  } else {
+    control = /*#__PURE__*/React.createElement("input", {
+      type: type,
+      style: controlStyle,
+      placeholder: placeholder,
+      value: value,
+      onChange: onChange,
+      onFocus: onFocus,
+      onBlur: onBlur
+    });
+  }
+  return /*#__PURE__*/React.createElement("label", {
+    style: fieldWrap
+  }, /*#__PURE__*/React.createElement("span", {
+    style: labelStyle
+  }, label, required && /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'var(--lp-selvedge-indigo)'
+    }
+  }, " *")), control, helper && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '13px',
+      color: 'var(--text-muted)',
+      lineHeight: 1.4
+    }
+  }, helper));
+}
+function Confirmation({
+  title,
+  body
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: 'var(--bd-indigo)',
+      background: 'var(--surface-card)',
+      padding: '40px 36px',
+      textAlign: 'center'
+    }
+  }, title && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-stamp)',
+      fontSize: '30px',
+      color: 'var(--text-accent)',
+      marginBottom: '14px'
+    }
+  }, title), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '16px',
+      lineHeight: 1.55,
+      color: 'var(--text-body)',
+      margin: '0 auto',
+      maxWidth: '48ch'
+    }
+  }, body));
+}
+window.LPShared = {
+  Section,
+  H2,
+  Body,
+  Nav,
+  Footer,
+  Field,
+  Confirmation,
+  ROUTES,
+  MAXW,
+  PAGE,
+  INK,
+  LP
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "site/shared.jsx", error: String((e && e.message) || e) }); }
+
+// site/tweaks-panel.jsx
+try { (() => {
+// @ds-adherence-ignore -- omelette starter scaffold (raw elements/hex/px by design)
+
+/* BEGIN USAGE */
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+// Exports (to window): useTweaks, TweaksPanel, TweakSection, TweakRow, TweakSlider,
+//   TweakToggle, TweakRadio, TweakSelect, TweakText, TweakNumber, TweakColor, TweakButton.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "palette": ["#D97757", "#29261b", "#f6f4ef"],
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        options={['#D97757', '#2A6FDB', '#1F8A5B', '#7A5AE0']}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakColor  label="Palette" value={t.palette}
+//                        options={[['#D97757', '#29261b', '#f6f4ef'],
+//                                  ['#475569', '#0f172a', '#f1f5f9']]}
+//                        onChange={(v) => setTweak('palette', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// TweakRadio is the segmented control for 2–3 short options (auto-falls-back to
+// TweakSelect past ~16/~10 chars per label); reach for TweakSelect directly when
+// options are many or long. For color tweaks always curate 3-4 options rather than
+// a free picker; an option can also be a whole 2–5 color palette (the stored value
+// is the array). The Tweak* controls are a floor, not a ceiling — build custom
+// controls inside the panel if a tweak calls for UI they don't cover.
+/* END USAGE */
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;box-sizing:border-box;width:100%;min-width:0;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;box-sizing:border-box;min-width:0;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+    0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+    display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i:first-child{box-shadow:none}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null ? keyOrEdits : {
+      [keyOrEdits]: val
+    };
+    setValues(prev => ({
+      ...prev,
+      ...edits
+    }));
+    window.parent.postMessage({
+      type: '__edit_mode_set_keys',
+      edits
+    }, '*');
+    // Same-window signal so in-page listeners (deck-stage rail thumbnails)
+    // can react — the parent message only reaches the host, not peers.
+    window.dispatchEvent(new CustomEvent('tweakchange', {
+      detail: edits
+    }));
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({
+  title = 'Tweaks',
+  children
+}) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({
+    x: 16,
+    y: 16
+  });
+  const PAD = 16;
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth,
+      h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y))
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+  React.useEffect(() => {
+    const onMsg = e => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({
+      type: '__edit_mode_available'
+    }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({
+      type: '__edit_mode_dismissed'
+    }, '*');
+  };
+  const onDragStart = e => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX,
+      sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = ev => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy)
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+  if (!open) return null;
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("style", null, __TWEAKS_STYLE), /*#__PURE__*/React.createElement("div", {
+    ref: dragRef,
+    className: "twk-panel",
+    "data-omelette-chrome": "",
+    style: {
+      right: offsetRef.current.x,
+      bottom: offsetRef.current.y
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "twk-hd",
+    onMouseDown: onDragStart
+  }, /*#__PURE__*/React.createElement("b", null, title), /*#__PURE__*/React.createElement("button", {
+    className: "twk-x",
+    "aria-label": "Close tweaks",
+    onMouseDown: e => e.stopPropagation(),
+    onClick: dismiss
+  }, "\u2715")), /*#__PURE__*/React.createElement("div", {
+    className: "twk-body"
+  }, children)));
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({
+  label,
+  children
+}) {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "twk-sect"
+  }, label), children);
+}
+function TweakRow({
+  label,
+  value,
+  children,
+  inline = false
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: inline ? 'twk-row twk-row-h' : 'twk-row'
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "twk-lbl"
+  }, /*#__PURE__*/React.createElement("span", null, label), value != null && /*#__PURE__*/React.createElement("span", {
+    className: "twk-val"
+  }, value)), children);
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({
+  label,
+  value,
+  min = 0,
+  max = 100,
+  step = 1,
+  unit = '',
+  onChange
+}) {
+  return /*#__PURE__*/React.createElement(TweakRow, {
+    label: label,
+    value: `${value}${unit}`
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "range",
+    className: "twk-slider",
+    min: min,
+    max: max,
+    step: step,
+    value: value,
+    onChange: e => onChange(Number(e.target.value))
+  }));
+}
+function TweakToggle({
+  label,
+  value,
+  onChange
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "twk-row twk-row-h"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "twk-lbl"
+  }, /*#__PURE__*/React.createElement("span", null, label)), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "twk-toggle",
+    "data-on": value ? '1' : '0',
+    role: "switch",
+    "aria-checked": !!value,
+    onClick: () => onChange(!value)
+  }, /*#__PURE__*/React.createElement("i", null)));
+}
+function TweakRadio({
+  label,
+  value,
+  options,
+  onChange
+}) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  // Segments wrap mid-word once per-segment width runs out. The track is
+  // ~248px (280 panel − 28 body pad − 4 seg pad), each button loses 12px
+  // to its own padding, and 11.5px system-ui averages ~6.3px/char — so 2
+  // options fit ~16 chars each, 3 fit ~10. Past that (or >3 options), fall
+  // back to a dropdown rather than wrap.
+  const labelLen = o => String(typeof o === 'object' ? o.label : o).length;
+  const maxLen = options.reduce((m, o) => Math.max(m, labelLen(o)), 0);
+  const fitsAsSegments = maxLen <= ({
+    2: 16,
+    3: 10
+  }[options.length] ?? 0);
+  if (!fitsAsSegments) {
+    // <select> emits strings — map back to the original option value so the
+    // fallback stays type-preserving (numbers, booleans) like the segment path.
+    const resolve = s => {
+      const m = options.find(o => String(typeof o === 'object' ? o.value : o) === s);
+      return m === undefined ? s : typeof m === 'object' ? m.value : m;
+    };
+    return /*#__PURE__*/React.createElement(TweakSelect, {
+      label: label,
+      value: value,
+      options: options,
+      onChange: s => onChange(resolve(s))
+    });
+  }
+  const opts = options.map(o => typeof o === 'object' ? o : {
+    value: o,
+    label: o
+  });
+  const idx = Math.max(0, opts.findIndex(o => o.value === value));
+  const n = opts.length;
+  const segAt = clientX => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor((clientX - r.left - 2) / inner * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+  const onPointerDown = e => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = ev => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return /*#__PURE__*/React.createElement(TweakRow, {
+    label: label
+  }, /*#__PURE__*/React.createElement("div", {
+    ref: trackRef,
+    role: "radiogroup",
+    onPointerDown: onPointerDown,
+    className: dragging ? 'twk-seg dragging' : 'twk-seg'
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "twk-seg-thumb",
+    style: {
+      left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+      width: `calc((100% - 4px) / ${n})`
+    }
+  }), opts.map(o => /*#__PURE__*/React.createElement("button", {
+    key: o.value,
+    type: "button",
+    role: "radio",
+    "aria-checked": o.value === value
+  }, o.label))));
+}
+function TweakSelect({
+  label,
+  value,
+  options,
+  onChange
+}) {
+  return /*#__PURE__*/React.createElement(TweakRow, {
+    label: label
+  }, /*#__PURE__*/React.createElement("select", {
+    className: "twk-field",
+    value: value,
+    onChange: e => onChange(e.target.value)
+  }, options.map(o => {
+    const v = typeof o === 'object' ? o.value : o;
+    const l = typeof o === 'object' ? o.label : o;
+    return /*#__PURE__*/React.createElement("option", {
+      key: v,
+      value: v
+    }, l);
+  })));
+}
+function TweakText({
+  label,
+  value,
+  placeholder,
+  onChange
+}) {
+  return /*#__PURE__*/React.createElement(TweakRow, {
+    label: label
+  }, /*#__PURE__*/React.createElement("input", {
+    className: "twk-field",
+    type: "text",
+    value: value,
+    placeholder: placeholder,
+    onChange: e => onChange(e.target.value)
+  }));
+}
+function TweakNumber({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  unit = '',
+  onChange
+}) {
+  const clamp = n => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({
+    x: 0,
+    val: 0
+  });
+  const onScrubStart = e => {
+    e.preventDefault();
+    startRef.current = {
+      x: e.clientX,
+      val: value
+    };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = ev => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "twk-num"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "twk-num-lbl",
+    onPointerDown: onScrubStart
+  }, label), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    value: value,
+    min: min,
+    max: max,
+    step: step,
+    onChange: e => onChange(clamp(Number(e.target.value)))
+  }), unit && /*#__PURE__*/React.createElement("span", {
+    className: "twk-num-unit"
+  }, unit));
+}
+
+// Relative-luminance contrast pick — checkmarks drawn over a swatch need to
+// read on both #111 and #fafafa without per-option configuration. Hex input
+// only (#rgb / #rrggbb); named or rgb()/hsl() colors fall through to "light".
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, c => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = n >> 16 & 255,
+    g = n >> 8 & 255,
+    b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+const __TwkCheck = ({
+  light
+}) => /*#__PURE__*/React.createElement("svg", {
+  viewBox: "0 0 14 14",
+  "aria-hidden": "true"
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M3 7.2 5.8 10 11 4.2",
+  fill: "none",
+  strokeWidth: "2.2",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  stroke: light ? 'rgba(0,0,0,.78)' : '#fff'
+}));
+
+// TweakColor — curated color/palette picker. Each option is either a single
+// hex string or an array of 1-5 hex strings; the card adapts — a lone color
+// renders solid, a palette renders colors[0] as the hero (left ~2/3) with the
+// rest stacked in a sharp column on the right. onChange emits the
+// option in the shape it was passed (string stays string, array stays array).
+// Without options it falls back to the native color input for back-compat.
+function TweakColor({
+  label,
+  value,
+  options,
+  onChange
+}) {
+  if (!options || !options.length) {
+    return /*#__PURE__*/React.createElement("div", {
+      className: "twk-row twk-row-h"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "twk-lbl"
+    }, /*#__PURE__*/React.createElement("span", null, label)), /*#__PURE__*/React.createElement("input", {
+      type: "color",
+      className: "twk-swatch",
+      value: value,
+      onChange: e => onChange(e.target.value)
+    }));
+  }
+  // Native <input type=color> emits lowercase hex per the HTML spec, so
+  // compare case-insensitively. String() guards JSON.stringify(undefined),
+  // which returns the primitive undefined (no .toLowerCase).
+  const key = o => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return /*#__PURE__*/React.createElement(TweakRow, {
+    label: label
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "twk-chips",
+    role: "radiogroup"
+  }, options.map((o, i) => {
+    const colors = Array.isArray(o) ? o : [o];
+    const [hero, ...rest] = colors;
+    const sup = rest.slice(0, 4);
+    const on = key(o) === cur;
+    return /*#__PURE__*/React.createElement("button", {
+      key: i,
+      type: "button",
+      className: "twk-chip",
+      role: "radio",
+      "aria-checked": on,
+      "data-on": on ? '1' : '0',
+      "aria-label": colors.join(', '),
+      title: colors.join(' · '),
+      style: {
+        background: hero
+      },
+      onClick: () => onChange(o)
+    }, sup.length > 0 && /*#__PURE__*/React.createElement("span", null, sup.map((c, j) => /*#__PURE__*/React.createElement("i", {
+      key: j,
+      style: {
+        background: c
+      }
+    }))), on && /*#__PURE__*/React.createElement(__TwkCheck, {
+      light: __twkIsLight(hero)
+    }));
+  })));
+}
+function TweakButton({
+  label,
+  onClick,
+  secondary = false
+}) {
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: secondary ? 'twk-btn secondary' : 'twk-btn',
+    onClick: onClick
+  }, label);
+}
+Object.assign(window, {
+  useTweaks,
+  TweaksPanel,
+  TweakSection,
+  TweakRow,
+  TweakSlider,
+  TweakToggle,
+  TweakRadio,
+  TweakSelect,
+  TweakText,
+  TweakNumber,
+  TweakColor,
+  TweakButton
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "site/tweaks-panel.jsx", error: String((e && e.message) || e) }); }
+
+// site/woolstudy.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/* global React */
+const {
+  useState
+} = React;
+const {
+  Section,
+  H2,
+  Body,
+  Field,
+  Confirmation
+} = window.LPShared;
+const WH = window.LainePierreDesignSystem_d08fe4;
+const {
+  Button,
+  Eyebrow,
+  LotTag
+} = WH;
+function ChecksField({
+  label,
+  options,
+  value,
+  set
+}) {
+  const toggle = o => {
+    const s = new Set(value);
+    s.has(o) ? s.delete(o) : s.add(o);
+    set([...s]);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '10px'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)'
+    }
+  }, label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: '8px'
+    }
+  }, options.map(o => {
+    const on = value.includes(o);
+    return /*#__PURE__*/React.createElement("button", {
+      key: o,
+      onClick: () => toggle(o),
+      style: {
+        fontFamily: 'var(--font-mono)',
+        fontSize: '12px',
+        letterSpacing: 'var(--tr-data)',
+        textTransform: 'uppercase',
+        padding: '7px 12px',
+        cursor: 'pointer',
+        borderRadius: 0,
+        border: '1px solid ' + (on ? 'var(--lp-selvedge-indigo)' : 'var(--border-hairline)'),
+        background: on ? 'var(--lp-selvedge-indigo)' : 'transparent',
+        color: on ? 'var(--lp-paper-white)' : 'var(--text-body)'
+      }
+    }, o);
+  })));
+}
+function UploadField({
+  t
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '14px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: '1.5px dashed var(--border-hairline)',
+      padding: '32px',
+      textAlign: 'center',
+      background: 'var(--surface-page)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '12px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)'
+    }
+  }, t.uploadPrompt), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '13px',
+      color: 'var(--text-muted)',
+      marginTop: '8px'
+    }
+  }, t.uploadSub)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: '8px'
+    }
+  }, t.photoShots.map(s => /*#__PURE__*/React.createElement(LotTag, {
+    key: s,
+    value: s
+  }))));
+}
+function WoolStudy({
+  c
+}) {
+  const t = c.woolStudy;
+  const STEPS = t.steps;
+  const [step, setStep] = useState(0);
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [checks, setChecks] = useState([]);
+  const [data, setData] = useState({});
+  const setVal = k => e => setData(d => ({
+    ...d,
+    [k]: e.target.value
+  }));
+  const cfg = STEPS[step];
+  const last = step === STEPS.length - 1;
+  const submit = async () => {
+    if (busy) return;
+    setBusy(true);
+    await window.LP_submitFormspree(window.LP_ENDPOINTS.FORMSPREE_WOOLSTUDY, {
+      _subject: 'Canadian Wool Study intake',
+      ...data,
+      breeds: checks.join(', ')
+    });
+    setBusy(false);
+    setSent(true);
+  };
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Section, {
+    pad: 72
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, t.eyebrow), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '58px',
+      lineHeight: 1.02,
+      letterSpacing: '-0.025em',
+      margin: '24px 0 20px'
+    }
+  }, t.h1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '20px'
+    }
+  }, t.intro1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '18px'
+    }
+  }, t.intro2)), /*#__PURE__*/React.createElement(Section, {
+    dark: true,
+    pad: 72
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    onDark: true,
+    rule: true
+  }, t.howEyebrow), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3, 1fr)',
+      gap: '32px',
+      marginTop: '30px'
+    }
+  }, t.how.map((b, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      borderTop: '1px solid rgba(242,239,232,0.24)',
+      paddingTop: '18px'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '12px',
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-on-dark-muted)'
+    }
+  }, String(i + 1).padStart(2, '0')), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark-muted)',
+      fontSize: '15px',
+      marginTop: '12px'
+    }
+  }, b)))), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark-muted)',
+      marginTop: '28px',
+      fontSize: '15px'
+    }
+  }, t.notProducer)), /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "\u2193",
+    rule: true
+  }, t.formEyebrow), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '24px',
+      border: 'var(--bd-hairline)',
+      background: 'var(--surface-card)'
+    }
+  }, sent ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '20px'
+    }
+  }, /*#__PURE__*/React.createElement(Confirmation, {
+    body: t.confirmBody
+  })) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: '0',
+      borderBottom: 'var(--bd-hairline)'
+    }
+  }, STEPS.map((s, i) => /*#__PURE__*/React.createElement("button", {
+    key: s.title,
+    onClick: () => setStep(i),
+    style: {
+      flex: '1 1 auto',
+      padding: '12px 10px',
+      cursor: 'pointer',
+      background: i === step ? 'var(--lp-selvedge-indigo)' : 'transparent',
+      color: i === step ? 'var(--lp-paper-white)' : 'var(--text-muted)',
+      border: 'none',
+      borderRight: '1px solid var(--border-soft)',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '10px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      whiteSpace: 'nowrap'
+    }
+  }, String(i + 1).padStart(2, '0')))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '32px 36px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      justifyContent: 'space-between',
+      marginBottom: '22px'
+    }
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '26px',
+      letterSpacing: '-0.015em',
+      margin: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'var(--text-muted)',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '16px',
+      marginRight: '12px'
+    }
+  }, String(step + 1).padStart(2, '0')), cfg.title), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-muted)'
+    }
+  }, c.common.stepOf(step + 1, STEPS.length))), cfg.helper && /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '14px',
+      color: 'var(--text-muted)',
+      marginBottom: '20px'
+    }
+  }, cfg.helper), cfg.type === 'upload' ? /*#__PURE__*/React.createElement(UploadField, {
+    t: t
+  }) : /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(2, 1fr)',
+      gap: '20px'
+    }
+  }, cfg.fields.map((fld, i) => {
+    const full = fld.type === 'textarea' || fld.type === 'checks';
+    if (fld.type === 'checks') return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: {
+        gridColumn: '1 / -1'
+      }
+    }, /*#__PURE__*/React.createElement(ChecksField, {
+      label: fld.label,
+      options: fld.options,
+      value: checks,
+      set: setChecks
+    }));
+    const key = fld.name || fld.label;
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: full ? {
+        gridColumn: '1 / -1'
+      } : null
+    }, /*#__PURE__*/React.createElement(Field, _extends({}, fld, {
+      value: data[key] || '',
+      onChange: setVal(key),
+      selectLabel: c.common.select
+    })));
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      marginTop: '32px',
+      paddingTop: '22px',
+      borderTop: 'var(--bd-hairline)'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "ghost",
+    disabled: step === 0,
+    onClick: () => setStep(Math.max(0, step - 1))
+  }, c.common.back), last ? /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    onClick: submit,
+    disabled: busy
+  }, busy ? '…' : t.submit) : /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    onClick: () => setStep(step + 1)
+  }, c.common.next)))))));
+}
+window.LPWoolStudy = {
+  WoolStudy
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "site/woolstudy.jsx", error: String((e && e.message) || e) }); }
+
+// slides/slides.jsx
+try { (() => {
+/* global React */
+const LP = window.LainePierreDesignSystem_d08fe4;
+const {
+  Wordmark,
+  PunchGrid,
+  Eyebrow,
+  LotTag,
+  SpecRow,
+  PullQuote,
+  SwatchCard,
+  Button
+} = LP;
+const FRAME = {
+  width: '1280px',
+  height: '720px',
+  boxSizing: 'border-box',
+  overflow: 'hidden',
+  fontFamily: 'var(--font-sans)',
+  position: 'relative'
+};
+const pad = '80px';
+
+/* ---- Title ---- */
+function TitleSlide() {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...FRAME,
+      background: 'var(--surface-page)',
+      color: 'var(--text-strong)',
+      padding: pad,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start'
+    }
+  }, /*#__PURE__*/React.createElement(Wordmark, {
+    size: "md",
+    lockup: true
+  }), /*#__PURE__*/React.createElement(LotTag, {
+    label: "DECK",
+    value: "v0.2 \xB7 2026"
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1.3fr 0.7fr',
+      gap: '48px',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, "Digital Weaving Mill \xB7 Val-des-Sources, Qu\xE9bec"), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '76px',
+      lineHeight: 0.98,
+      letterSpacing: '-0.025em',
+      margin: '28px 0 0'
+    }
+  }, "Design is data,", /*#__PURE__*/React.createElement("br", null), "cloth is structure.")), /*#__PURE__*/React.createElement(PunchGrid, {
+    seed: 1804,
+    columns: 13,
+    rows: 13,
+    cell: 16,
+    gap: 5
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '13px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)'
+    }
+  }, "The only digital Jacquard wool loom of this scale in North America"));
+}
+
+/* ---- Big quote ---- */
+function QuoteSlide() {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...FRAME,
+      background: 'var(--surface-ink)',
+      color: 'var(--text-on-dark)',
+      padding: pad,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between'
+    }
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    onDark: true,
+    rule: true
+  }, "Old loom. New science."), /*#__PURE__*/React.createElement(PullQuote, {
+    onDark: true,
+    attribution: "Ada Lovelace",
+    source: "Notes on the Analytical Engine, 1843"
+  }, "The Analytical Engine weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves."), /*#__PURE__*/React.createElement(Wordmark, {
+    size: "sm",
+    onDark: true
+  }));
+}
+
+/* ---- Capability / spec ---- */
+function SpecSlide() {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...FRAME,
+      background: 'var(--surface-page)',
+      color: 'var(--text-strong)',
+      padding: pad,
+      display: 'grid',
+      gridTemplateColumns: '1fr 1fr',
+      gap: '64px',
+      alignContent: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "02.",
+    rule: true
+  }, "The mill"), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '44px',
+      letterSpacing: '-0.02em',
+      margin: '24px 0 20px',
+      lineHeight: 1.05
+    }
+  }, "One loom.", /*#__PURE__*/React.createElement("br", null), "One operator.", /*#__PURE__*/React.createElement("br", null), "One mill town."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: '19px',
+      lineHeight: 1.5,
+      color: 'var(--text-body)',
+      maxWidth: '40ch'
+    }
+  }, "Liz Pead is the first woman ever certified as a Bonas Jacquard mechanic. A Belfast Mini Mill spins 2-ply yarn on the same floor.")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: 'var(--bd-hairline)',
+      background: 'var(--surface-card)',
+      padding: '32px 36px',
+      alignSelf: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Loom",
+    value: "Picanol Ultimax"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Jacquard head",
+    value: "Bonas Ji-5"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Positions possible",
+    value: "3540"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Hooks engaged",
+    value: "1770"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Weaving width",
+    value: "300 cm"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Minimum",
+    value: "25 blankets"
+  })));
+}
+
+/* ---- Series One ---- */
+function SeriesSlide() {
+  const items = [['Ada', 'Ada Lovelace', '1815–1852', 'var(--lp-selvedge-indigo)'], ['Anni', 'Anni Albers', '1899–1994', 'var(--lp-vat-blue)'], ['Sheila', 'Sheila Hicks', 'b. 1934', 'var(--lp-warp-blue)'], ['Sonia', 'Sonia Delaunay', '1885–1979', 'var(--lp-wash-blue)']];
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...FRAME,
+      background: 'var(--surface-page)',
+      color: 'var(--text-strong)',
+      padding: pad,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      gap: '36px'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "07.",
+    rule: true
+  }, "Series One"), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '40px',
+      letterSpacing: '-0.02em',
+      margin: '20px 0 0',
+      maxWidth: '24ch'
+    }
+  }, "Named for the women who changed how textiles are made, and read.")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '24px'
+    }
+  }, items.map(([name, who, dates, color], i) => /*#__PURE__*/React.createElement(SwatchCard, {
+    key: name,
+    name: name,
+    who: who,
+    dates: dates,
+    lot: 'LP-000' + (i + 1),
+    swatchColor: color,
+    style: {
+      width: '100%'
+    }
+  }))));
+}
+
+/* ---- Closing / capability line ---- */
+function ClosingSlide() {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...FRAME,
+      background: 'var(--surface-indigo)',
+      color: 'var(--text-on-dark)',
+      padding: pad,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between'
+    }
+  }, /*#__PURE__*/React.createElement(Wordmark, {
+    size: "md",
+    lockup: true,
+    onDark: true
+  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '46px',
+      letterSpacing: '-0.02em',
+      margin: 0,
+      lineHeight: 1.05,
+      maxWidth: '20ch'
+    }
+  }, "We work direct from your file. We are open to commissions."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '10px',
+      marginTop: '28px',
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement(LotTag, {
+    value: "Photographic detail",
+    tone: "onDark"
+  }), /*#__PURE__*/React.createElement(LotTag, {
+    value: "Algorithmic patterns",
+    tone: "onDark"
+  }), /*#__PURE__*/React.createElement(LotTag, {
+    value: "No per-pattern setup",
+    tone: "onDark"
+  }), /*#__PURE__*/React.createElement(LotTag, {
+    value: "25-blanket minimum",
+    tone: "onDark"
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '13px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: 'var(--text-on-dark-muted)'
+    }
+  }, "Sheep to blanket \xB7 100% Canadian supply chain \xB7 Liz Pead, Founder"));
+}
+window.LPSlides = {
+  TitleSlide,
+  QuoteSlide,
+  SpecSlide,
+  SeriesSlide,
+  ClosingSlide
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "slides/slides.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/website/site.jsx
+try { (() => {
+/* global React */
+const {
+  useState
+} = React;
+const LP = window.LainePierreDesignSystem_d08fe4;
+const {
+  Button,
+  Wordmark,
+  PunchGrid,
+  Eyebrow,
+  LotTag,
+  SpecRow,
+  PullQuote,
+  SwatchCard
+} = LP;
+const PAGE = 'var(--surface-page)';
+const INK = 'var(--surface-ink)';
+const MAXW = 1120;
+
+/* ---------------------------------------------------------------- Nav */
+function Nav({
+  route,
+  setRoute
+}) {
+  const items = [['home', 'Overview'], ['capabilities', 'The mill'], ['series', 'Series One'], ['commission', 'Commission']];
+  return /*#__PURE__*/React.createElement("header", {
+    style: {
+      position: 'sticky',
+      top: 0,
+      zIndex: 10,
+      background: 'rgba(242,239,232,0.88)',
+      backdropFilter: 'blur(8px)',
+      borderBottom: 'var(--bd-hairline)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: MAXW,
+      margin: '0 auto',
+      padding: '16px 40px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      cursor: 'pointer'
+    },
+    onClick: () => setRoute('home')
+  }, /*#__PURE__*/React.createElement(Wordmark, {
+    size: "sm",
+    lockup: true
+  })), /*#__PURE__*/React.createElement("nav", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '28px'
+    }
+  }, items.map(([id, label]) => /*#__PURE__*/React.createElement("a", {
+    key: id,
+    onClick: () => setRoute(id),
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      cursor: 'pointer',
+      color: route === id ? 'var(--text-accent)' : 'var(--text-muted)',
+      borderBottom: route === id ? '1.5px solid var(--lp-selvedge-indigo)' : '1.5px solid transparent',
+      paddingBottom: '3px'
+    }
+  }, label)), /*#__PURE__*/React.createElement(Button, {
+    size: "sm",
+    variant: "primary",
+    onClick: () => setRoute('commission')
+  }, "Enquire"))));
+}
+
+/* ------------------------------------------------------------- Footer */
+function Footer() {
+  return /*#__PURE__*/React.createElement("footer", {
+    style: {
+      background: INK,
+      color: 'var(--text-on-dark)',
+      padding: '56px 40px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: MAXW,
+      margin: '0 auto',
+      display: 'flex',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: '32px'
+    }
+  }, /*#__PURE__*/React.createElement(Wordmark, {
+    size: "md",
+    lockup: true,
+    onDark: true
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '64px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '8px'
+    }
+  }, /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Location",
+    value: "Val-des-Sources, QC",
+    onDark: true
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Loom",
+    value: "Picanol Ultimax",
+    onDark: true
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Supply chain",
+    value: "100% Canadian",
+    onDark: true
+  })))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: MAXW,
+      margin: '40px auto 0',
+      paddingTop: '20px',
+      borderTop: '1px solid rgba(242,239,232,0.16)',
+      display: 'flex',
+      justifyContent: 'space-between',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: 'var(--text-on-dark-muted)'
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Sheep to blanket \xB7 B2B only"), /*#__PURE__*/React.createElement("span", null, "\xA9 2026 Laine Pierre")));
+}
+const Section = ({
+  children,
+  dark,
+  style
+}) => /*#__PURE__*/React.createElement("section", {
+  style: {
+    background: dark ? INK : PAGE,
+    color: dark ? 'var(--text-on-dark)' : 'var(--text-strong)',
+    padding: '88px 40px',
+    ...style
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  style: {
+    maxWidth: MAXW,
+    margin: '0 auto'
+  }
+}, children));
+
+/* --------------------------------------------------------------- Home */
+function Home({
+  setRoute
+}) {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Section, {
+    style: {
+      paddingTop: '72px',
+      paddingBottom: '72px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1.1fr 0.9fr',
+      gap: '56px',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, "Digital Weaving Mill \xB7 Qu\xE9bec"), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '60px',
+      lineHeight: 1.02,
+      letterSpacing: '-0.02em',
+      margin: '24px 0 20px'
+    }
+  }, "Design is data,", /*#__PURE__*/React.createElement("br", null), "cloth is structure."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '20px',
+      lineHeight: 1.5,
+      color: 'var(--text-body)',
+      maxWidth: '46ch'
+    }
+  }, "The only digital Jacquard wool loom of this scale in North America. We turn a single file \u2014 or a single algorithm \u2014 into finished cloth, sheep to blanket, in Val-des-Sources."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '14px',
+      marginTop: '32px'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    onClick: () => setRoute('commission')
+  }, "Commission a run"), /*#__PURE__*/React.createElement(Button, {
+    variant: "secondary",
+    onClick: () => setRoute('capabilities')
+  }, "See the loom"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(PunchGrid, {
+    seed: 1804,
+    columns: 16,
+    rows: 12,
+    cell: 18,
+    gap: 5
+  })))), /*#__PURE__*/React.createElement(Section, {
+    dark: true
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    onDark: true,
+    rule: true
+  }, "Three things at once"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3, 1fr)',
+      gap: '40px',
+      marginTop: '40px'
+    }
+  }, [['01.', 'A working mill', 'Picanol Ultimax, Bonas Ji-5 Jacquard head. 3540 positions possible, 1770 hooks engaged. 300 cm width — true King-scale.'], ['02.', 'A research practice', 'Live R&D in acid dyeing, PFOA-free finishing, near-zero-waste recovery. SR&ED-eligible work, sold back to the wool industry.'], ['03.', 'A creative platform', 'Any image, any weave structure, any natural fibre. Photographic detail at 300 cm. No setup penalty between runs.']].map(([n, h, b]) => /*#__PURE__*/React.createElement("div", {
+    key: n,
+    style: {
+      borderTop: '1px solid rgba(242,239,232,0.24)',
+      paddingTop: '20px'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '12px',
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-on-dark-muted)'
+    }
+  }, n), /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '24px',
+      margin: '12px 0 10px',
+      letterSpacing: '-0.01em'
+    }
+  }, h), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '16px',
+      lineHeight: 1.55,
+      color: 'var(--text-on-dark-muted)'
+    }
+  }, b))))), /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.8fr 1.2fr',
+      gap: '48px',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "\u2014"
+  }, "Old loom. New science."), /*#__PURE__*/React.createElement(PullQuote, {
+    attribution: "Ada Lovelace",
+    source: "Notes on the Analytical Engine, 1843"
+  }, "The Analytical Engine weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves."))));
+}
+
+/* ------------------------------------------------------- Capabilities */
+function Capabilities() {
+  return /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "02.",
+    rule: true
+  }, "The mill"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1fr',
+      gap: '64px',
+      marginTop: '36px'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '34px',
+      letterSpacing: '-0.02em',
+      margin: '0 0 20px'
+    }
+  }, "One loom, one operator, one mill town."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '17px',
+      lineHeight: 1.55,
+      color: 'var(--text-body)',
+      maxWidth: '52ch'
+    }
+  }, "Liz Pead is the first woman ever certified as a Bonas Jacquard mechanic, trained at Picanol in Ieper and Vandewiele in Kortrijk. A Belfast Mini Mill spins 2-ply yarn on the same floor."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '10px',
+      flexWrap: 'wrap',
+      marginTop: '24px'
+    }
+  }, /*#__PURE__*/React.createElement(LotTag, {
+    value: "Quebec wool",
+    tone: "indigo"
+  }), /*#__PURE__*/React.createElement(LotTag, {
+    value: "Alpaca",
+    tone: "indigo"
+  }), /*#__PURE__*/React.createElement(LotTag, {
+    value: "Mohair",
+    tone: "indigo"
+  }), /*#__PURE__*/React.createElement(LotTag, {
+    value: "Hemp \xB7 Linen \xB7 Silk",
+    tone: "indigo"
+  }), /*#__PURE__*/React.createElement(LotTag, {
+    value: "Qiviut",
+    tone: "indigo"
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: 'var(--bd-hairline)',
+      background: 'var(--surface-card)',
+      padding: '28px 32px'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)'
+    }
+  }, "Capability sheet"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '14px'
+    }
+  }, /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Loom",
+    value: "Picanol Ultimax"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Jacquard head",
+    value: "Bonas Ji-5"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Positions possible",
+    value: "3540"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Hooks engaged",
+    value: "1770"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Weaving width",
+    value: "300 cm"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Yarn",
+    value: "2-ply, spun on-floor"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Minimum",
+    value: "25 blankets"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Setup penalty",
+    value: "None between patterns"
+  })))));
+}
+
+/* ------------------------------------------------------------ Series */
+const SERIES = [['Ada', 'Ada Lovelace', '1815–1852', 'var(--lp-selvedge-indigo)'], ['Anni', 'Anni Albers', '1899–1994', 'var(--lp-vat-blue)'], ['Sheila', 'Sheila Hicks', 'b. 1934', 'var(--lp-warp-blue)'], ['Sonia', 'Sonia Delaunay', '1885–1979', 'var(--lp-wash-blue)'], ['Olga', 'Olga de Amaral', 'b. 1932', 'var(--lp-vat-blue)'], ['Magdalena', 'Magdalena Abakanowicz', '1930–2017', 'var(--lp-selvedge-indigo)']];
+function Series() {
+  return /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "07.",
+    rule: true
+  }, "Series One"), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '34px',
+      letterSpacing: '-0.02em',
+      margin: '24px 0 12px',
+      maxWidth: '20ch'
+    }
+  }, "Named for the women who changed how textiles are made, and read."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '17px',
+      lineHeight: 1.55,
+      color: 'var(--text-body)',
+      maxWidth: '58ch',
+      marginBottom: '40px'
+    }
+  }, "First names only. The series is open. A blanket called \u201CAda\u201D travels with the Lovelace quote on the hang-tag."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+      gap: '24px'
+    }
+  }, SERIES.map(([name, who, dates, color]) => /*#__PURE__*/React.createElement(SwatchCard, {
+    key: name,
+    name: name,
+    who: who,
+    dates: dates,
+    lot: 'LP-' + String(SERIES.indexOf(SERIES.find(s => s[0] === name)) + 1).padStart(4, '0'),
+    swatchColor: color,
+    style: {
+      width: '100%'
+    }
+  }))));
+}
+
+/* -------------------------------------------------------- Commission */
+function Commission() {
+  const [sent, setSent] = useState(false);
+  return /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1fr',
+      gap: '64px'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "\u2014",
+    rule: true
+  }, "Commission"), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '34px',
+      letterSpacing: '-0.02em',
+      margin: '24px 0 16px'
+    }
+  }, "We are open to commissions."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '17px',
+      lineHeight: 1.55,
+      color: 'var(--text-body)',
+      maxWidth: '46ch'
+    }
+  }, "File-to-cloth and structure-to-cloth service. Speed of iteration, confidentiality, R&D capacity in-house. 25-blanket minimums."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '28px'
+    }
+  }, /*#__PURE__*/React.createElement(SpecRow, {
+    label: "For",
+    value: "Makers \xB7 Designers \xB7 Brands"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Channel",
+    value: "Wholesale / contract only"
+  }), /*#__PURE__*/React.createElement(SpecRow, {
+    label: "Lead",
+    value: "Liz Pead, Founder"
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: 'var(--bd-hairline)',
+      background: 'var(--surface-card)',
+      padding: '32px'
+    }
+  }, sent ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '40px 0',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-stamp)',
+      fontSize: '28px',
+      color: 'var(--text-accent)'
+    }
+  }, "Received."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '12px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)',
+      marginTop: '10px'
+    }
+  }, "Liz will reply within two working days.")) : /*#__PURE__*/React.createElement(React.Fragment, null, ['Name', 'Studio / brand', 'What you want to weave'].map((ph, i) => /*#__PURE__*/React.createElement("div", {
+    key: ph,
+    style: {
+      marginBottom: '18px'
+    }
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: 'block',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)',
+      marginBottom: '7px'
+    }
+  }, ph), i === 2 ? /*#__PURE__*/React.createElement("textarea", {
+    rows: 3,
+    style: inputStyle
+  }) : /*#__PURE__*/React.createElement("input", {
+    style: inputStyle
+  }))), /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    onClick: () => setSent(true)
+  }, "Send enquiry")))));
+}
+const inputStyle = {
+  width: '100%',
+  boxSizing: 'border-box',
+  padding: '11px 12px',
+  border: 'var(--bd-hairline)',
+  borderRadius: 0,
+  background: 'var(--surface-page)',
+  fontFamily: 'var(--font-sans)',
+  fontSize: '15px',
+  color: 'var(--text-strong)',
+  outline: 'none'
+};
+
+/* ----------------------------------------------------------------- App */
+function App() {
+  const [route, setRoute] = useState('home');
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: PAGE,
+      minHeight: '100vh'
+    }
+  }, /*#__PURE__*/React.createElement(Nav, {
+    route: route,
+    setRoute: setRoute
+  }), route === 'home' && /*#__PURE__*/React.createElement(Home, {
+    setRoute: setRoute
+  }), route === 'capabilities' && /*#__PURE__*/React.createElement(Capabilities, null), route === 'series' && /*#__PURE__*/React.createElement(Series, null), route === 'commission' && /*#__PURE__*/React.createElement(Commission, null), /*#__PURE__*/React.createElement(Footer, null));
+}
+window.LPSite = {
+  App
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/website/site.jsx", error: String((e && e.message) || e) }); }
+
+__ds_ns.Button = __ds_scope.Button;
+
+__ds_ns.Eyebrow = __ds_scope.Eyebrow;
+
+__ds_ns.PunchGrid = __ds_scope.PunchGrid;
+
+__ds_ns.Wordmark = __ds_scope.Wordmark;
+
+__ds_ns.LotTag = __ds_scope.LotTag;
+
+__ds_ns.SpecRow = __ds_scope.SpecRow;
+
+__ds_ns.PullQuote = __ds_scope.PullQuote;
+
+__ds_ns.HangTag = __ds_scope.HangTag;
+
+__ds_ns.SwatchCard = __ds_scope.SwatchCard;
+
+})();

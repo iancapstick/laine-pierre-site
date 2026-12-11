@@ -1,0 +1,417 @@
+(function(){
+/* global React */
+const {
+  Section,
+  H2,
+  Body,
+  SocialIcon
+} = window.LPShared;
+const H = window.LainePierreDesignSystem_d08fe4;
+const {
+  Button,
+  Eyebrow,
+  LotTag,
+  PullQuote
+} = H;
+const labelLight = {
+  fontFamily: 'var(--font-mono)',
+  fontSize: '11px',
+  letterSpacing: 'var(--tr-label)',
+  textTransform: 'uppercase',
+  color: 'var(--text-muted)'
+};
+function SeriesSection({
+  a,
+  go,
+  nameSize
+}) {
+  return /*#__PURE__*/React.createElement("section", {
+    className: "lp-sec lp-teaser-sec",
+    style: {
+      background: 'var(--surface-indigo)',
+      color: 'var(--text-on-dark)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lp-teaser"
+  }, /*#__PURE__*/React.createElement("figure", {
+    className: "lp-teaser-img"
+  }, /*#__PURE__*/React.createElement("picture", null, /*#__PURE__*/React.createElement("source", {
+    type: "image/avif",
+    sizes: "(max-width: 860px) 92vw, 48vw",
+    srcSet: "/img/anni/r/anni-teaser-400.avif 400w, /img/anni/r/anni-teaser-800.avif 800w, /img/anni/r/anni-teaser-1500.avif 1500w"
+  }), /*#__PURE__*/React.createElement("source", {
+    type: "image/webp",
+    sizes: "(max-width: 860px) 92vw, 48vw",
+    srcSet: "/img/anni/r/anni-teaser-400.webp 400w, /img/anni/r/anni-teaser-800.webp 800w, /img/anni/r/anni-teaser-1500.webp 1500w"
+  }), /*#__PURE__*/React.createElement("img", {
+    src: a.image,
+    alt: a.imageAlt,
+    sizes: "(max-width: 860px) 92vw, 48vw",
+    srcSet: "/img/anni/r/anni-teaser-400.jpg 400w, /img/anni/r/anni-teaser-800.jpg 800w, /img/anni/r/anni-teaser-1500.jpg 1500w",
+    width: "1500",
+    height: "1000",
+    loading: "lazy",
+    decoding: "async"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "lp-teaser-copy"
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    onDark: true
+  }, a.eyebrow), /*#__PURE__*/React.createElement("div", {
+    className: "lp-teaser-name",
+    style: {
+      fontSize: (nameSize || 40) + 'px'
+    }
+  }, a.name), /*#__PURE__*/React.createElement(H2, {
+    style: {
+      fontSize: '26px',
+      color: 'var(--text-on-dark)',
+      maxWidth: '18ch',
+      margin: '0 0 14px'
+    }
+  }, a.h2), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark-muted)',
+      maxWidth: '34ch',
+      fontSize: '17px'
+    }
+  }, a.body), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '28px'
+    }
+  }, /*#__PURE__*/React.createElement(CtaButton, {
+    kind: "solid",
+    onClick: () => go('anni')
+  }, a.ctaSee)))));
+}
+function CtaButton({
+  children,
+  onClick,
+  kind
+}) {
+  const base = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontFamily: 'var(--font-sans)',
+    fontWeight: 500,
+    fontSize: '17px',
+    letterSpacing: '0.01em',
+    padding: '14px 26px',
+    border: '1.5px solid var(--lp-paper-white)',
+    borderRadius: 0,
+    cursor: 'pointer',
+    transition: 'background var(--dur-fast) var(--ease-mill), color var(--dur-fast) var(--ease-mill)'
+  };
+  const solid = {
+    background: 'var(--lp-paper-white)',
+    color: 'var(--lp-selvedge-indigo)'
+  };
+  const outline = {
+    background: 'transparent',
+    color: 'var(--lp-paper-white)'
+  };
+  const rest = kind === 'solid' ? solid : outline;
+  const enter = e => {
+    if (kind === 'solid') {
+      e.currentTarget.style.background = 'transparent';
+      e.currentTarget.style.color = 'var(--lp-paper-white)';
+    } else {
+      e.currentTarget.style.background = 'var(--lp-paper-white)';
+      e.currentTarget.style.color = 'var(--lp-selvedge-indigo)';
+    }
+  };
+  const leave = e => {
+    e.currentTarget.style.background = rest.background;
+    e.currentTarget.style.color = rest.color;
+  };
+  return /*#__PURE__*/React.createElement("button", {
+    onClick: onClick,
+    onMouseEnter: enter,
+    onMouseLeave: leave,
+    style: {
+      ...base,
+      ...rest
+    }
+  }, children);
+}
+function Home({
+  c,
+  go,
+  t
+}) {
+  const h = c.home;
+  const tw = t || {};
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Section, {
+    pad: 80
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lp-grid-2",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1.15fr 0.85fr',
+      gap: '56px',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, h.eyebrow), /*#__PURE__*/React.createElement("h1", {
+    className: "lp-h1",
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '64px',
+      lineHeight: 1.0,
+      letterSpacing: '-0.025em',
+      margin: '26px 0 22px',
+      textWrap: 'balance'
+    }
+  }, h.h1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '20px'
+    }
+  }, h.heroBody), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '10px',
+      flexWrap: 'wrap',
+      margin: '26px 0 32px'
+    }
+  }, h.badges.map(b => /*#__PURE__*/React.createElement(LotTag, {
+    key: b,
+    value: b,
+    tone: "indigo"
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '14px',
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    onClick: () => go('collaborate')
+  }, h.ctaWork), /*#__PURE__*/React.createElement(Button, {
+    variant: "secondary",
+    onClick: () => go('wool-study')
+  }, h.ctaStudy))), /*#__PURE__*/React.createElement("figure", {
+    className: "lp-punch",
+    style: {
+      margin: 0,
+      maxWidth: '100%'
+    }
+  }, /*#__PURE__*/React.createElement("picture", null, /*#__PURE__*/React.createElement("source", {
+    type: "image/avif",
+    sizes: "(max-width: 860px) 92vw, 42vw",
+    srcSet: "/img/site/loom-hero-400.avif 400w, /img/site/loom-hero-700.avif 700w, /img/site/loom-hero-900.avif 900w"
+  }), /*#__PURE__*/React.createElement("source", {
+    type: "image/webp",
+    sizes: "(max-width: 860px) 92vw, 42vw",
+    srcSet: "/img/site/loom-hero-400.webp 400w, /img/site/loom-hero-700.webp 700w, /img/site/loom-hero-900.webp 900w"
+  }), /*#__PURE__*/React.createElement("img", {
+    src: "/img/site/loom-hero-900.jpg",
+    sizes: "(max-width: 860px) 92vw, 42vw",
+    srcSet: "/img/site/loom-hero-400.jpg 400w, /img/site/loom-hero-700.jpg 700w, /img/site/loom-hero-900.jpg 900w",
+    alt: h.heroImageAlt,
+    width: "900",
+    height: "1125",
+    decoding: "async",
+    fetchpriority: "high",
+    style: {
+      display: 'block',
+      width: '100%',
+      height: 'auto',
+      borderRadius: 0,
+      background: 'var(--lp-line-soft)'
+    }
+  }))))), /*#__PURE__*/React.createElement(Section, {
+    dark: true
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lp-split",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.42fr 1fr',
+      gap: '56px',
+      alignItems: 'start'
+    }
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    onDark: true,
+    index: "01.",
+    rule: true
+  }, h.mill.label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '20px'
+    }
+  }, h.mill.paras.map((p, i) => /*#__PURE__*/React.createElement(Body, {
+    key: i,
+    style: {
+      color: i === 0 ? 'var(--text-on-dark)' : 'var(--text-on-dark-muted)',
+      fontSize: i === 0 ? '22px' : '17px',
+      lineHeight: i === 0 ? 1.5 : 1.6
+    }
+  }, p))))), /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement("div", {
+    className: "lp-split",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.42fr 1fr',
+      gap: '56px',
+      alignItems: 'start'
+    }
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "02.",
+    rule: true
+  }, h.research.label), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(H2, {
+    style: {
+      fontSize: '30px',
+      maxWidth: '20ch'
+    }
+  }, h.research.intro), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '20px'
+    }
+  }, h.research.body), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '18px'
+    }
+  }, h.research.provText)))), /*#__PURE__*/React.createElement(SeriesSection, {
+    a: h.anni,
+    go: go,
+    nameSize: tw.seriesNameSize
+  }), /*#__PURE__*/React.createElement(Section, {
+    id: "founder",
+    style: {
+      background: 'var(--surface-card)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lp-split",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.42fr 1fr',
+      gap: '56px',
+      alignItems: 'start'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "03.",
+    rule: true
+  }, h.liz.label), /*#__PURE__*/React.createElement("figure", {
+    style: {
+      margin: '28px 0 0'
+    }
+  }, /*#__PURE__*/React.createElement("picture", null, /*#__PURE__*/React.createElement("source", {
+    type: "image/avif",
+    sizes: "(max-width: 860px) 92vw, 30vw",
+    srcSet: "/img/site/liz-portrait-360.avif 360w, /img/site/liz-portrait-620.avif 620w, /img/site/liz-portrait-890.avif 890w"
+  }), /*#__PURE__*/React.createElement("source", {
+    type: "image/webp",
+    sizes: "(max-width: 860px) 92vw, 30vw",
+    srcSet: "/img/site/liz-portrait-360.webp 360w, /img/site/liz-portrait-620.webp 620w, /img/site/liz-portrait-890.webp 890w"
+  }), /*#__PURE__*/React.createElement("img", {
+    src: "/img/site/liz-portrait-890.jpg",
+    sizes: "(max-width: 860px) 92vw, 30vw",
+    srcSet: "/img/site/liz-portrait-360.jpg 360w, /img/site/liz-portrait-620.jpg 620w, /img/site/liz-portrait-890.jpg 890w",
+    alt: h.liz.portraitAlt,
+    width: "890",
+    height: "1000",
+    loading: "lazy",
+    decoding: "async",
+    style: {
+      display: 'block',
+      width: '100%',
+      height: 'auto',
+      borderRadius: 0,
+      background: 'var(--lp-line-soft)'
+    }
+  })), /*#__PURE__*/React.createElement("figcaption", {
+    style: {
+      marginTop: '10px',
+      paddingTop: '9px',
+      borderTop: 'var(--bd-hairline)',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      lineHeight: 1.5,
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)'
+    }
+  }, h.liz.portraitCaption)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '32px'
+    }
+  }, /*#__PURE__*/React.createElement(PullQuote, {
+    attribution: h.liz.quoteAttr,
+    source: h.liz.quoteSource
+  }, h.liz.quote))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(H2, {
+    style: {
+      fontSize: '34px',
+      marginBottom: '20px'
+    }
+  }, h.liz.label), /*#__PURE__*/React.createElement(Body, null, h.liz.bio1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '18px'
+    }
+  }, h.liz.afterQuote), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '18px'
+    }
+  }, h.liz.instagramLead), /*#__PURE__*/React.createElement("div", {
+    className: "lp-liz-ctas"
+  }, /*#__PURE__*/React.createElement("a", {
+    className: "lp-liz-link is-primary",
+    href: h.liz.instagramUrl,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, /*#__PURE__*/React.createElement(SocialIcon, {
+    id: "instagram"
+  }), /*#__PURE__*/React.createElement("span", null, h.liz.instagramCta), /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    className: "lp-liz-arrow"
+  }, "\u2192")), /*#__PURE__*/React.createElement("a", {
+    className: "lp-liz-link",
+    href: h.liz.substackUrl,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, /*#__PURE__*/React.createElement(SocialIcon, {
+    id: "writing"
+  }), /*#__PURE__*/React.createElement("span", null, h.liz.substackCta), /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    className: "lp-liz-arrow"
+  }, "\u2192")))))), /*#__PURE__*/React.createElement(Section, {
+    indigo: true,
+    pad: 80
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      textAlign: 'center',
+      gap: '20px'
+    }
+  }, /*#__PURE__*/React.createElement(H2, {
+    style: {
+      fontSize: '46px'
+    }
+  }, h.closing.h2), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark)',
+      maxWidth: '52ch',
+      fontSize: '19px'
+    }
+  }, h.closing.body), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '14px',
+      marginTop: '10px',
+      flexWrap: 'wrap',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(CtaButton, {
+    kind: "outline",
+    onClick: () => go('collaborate')
+  }, h.closing.ctaCollab), /*#__PURE__*/React.createElement(CtaButton, {
+    kind: "solid",
+    onClick: () => go('wool-study')
+  }, h.closing.ctaStudy)))));
+}
+window.LPHome = {
+  Home
+};
+})();

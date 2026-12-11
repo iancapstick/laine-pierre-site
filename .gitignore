@@ -1,0 +1,13 @@
+# build output — Netlify regenerates this on every push
+deploy/
+build-stage/
+__pycache__/
+*.pyc
+
+# dependencies — restored by npm ci
+node_modules/
+
+# local working files
+*.zip
+*.png.tmp
+.DS_Store

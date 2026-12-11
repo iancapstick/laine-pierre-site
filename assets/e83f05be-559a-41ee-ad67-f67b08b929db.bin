@@ -1,0 +1,253 @@
+(function(){
+/* global React */
+const {
+  Section,
+  H2,
+  Body,
+  Field,
+  Confirmation
+} = window.LPShared;
+const {
+  useState
+} = React;
+const CL = window.LainePierreDesignSystem_d08fe4;
+const {
+  Eyebrow,
+  Button
+} = CL;
+const kLabel = {
+  fontFamily: 'var(--font-mono)',
+  fontSize: '11px',
+  letterSpacing: 'var(--tr-label)',
+  textTransform: 'uppercase',
+  color: 'var(--text-muted)'
+};
+function DirectRow({
+  row,
+  first
+}) {
+  const value = row.href ? /*#__PURE__*/React.createElement("a", {
+    href: row.href,
+    style: {
+      color: 'var(--text-accent)',
+      textDecoration: 'none',
+      borderBottom: '1px solid var(--lp-marigold)',
+      paddingBottom: '1px'
+    }
+  }, row.v) : row.v;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "lp-split",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '0.34fr 1fr',
+      gap: '18px',
+      padding: '15px 0',
+      borderTop: first ? 'none' : 'var(--bd-hairline)',
+      alignItems: 'baseline'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: kLabel
+  }, row.k), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '18px',
+      lineHeight: 1.5,
+      color: 'var(--text-body)'
+    }
+  }, value));
+}
+function RouteCard({
+  r,
+  go
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '12px',
+      minWidth: 0,
+      padding: '26px 24px 24px',
+      background: 'var(--surface-page)',
+      border: 'var(--bd-hairline)'
+    }
+  }, /*#__PURE__*/React.createElement(H2, {
+    style: {
+      fontSize: '21px',
+      lineHeight: 1.15
+    }
+  }, r.title), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '16px',
+      flex: 1
+    }
+  }, r.body), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '4px'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    size: "sm",
+    variant: "ghost",
+    onClick: () => go(r.id, r.anchor)
+  }, r.cta)));
+}
+
+/* A general enquiry form for anyone the three routes below do not fit.
+   Posts to its own Formspree form so it lands in the general inbox. */
+function ContactForm({
+  c
+}) {
+  const f = c.contact.form;
+  const [sent, setSent] = useState(false);
+  const [err, setErr] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const submit = e => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setErr(false);
+    const data = new FormData(e.target);
+    data.append('_subject', 'General contact \u2014 ' + (data.get('name') || ''));
+    fetch((window.LP_ENDPOINTS || {}).FORMSPREE_CONTACT || '', {
+      method: 'POST',
+      body: data,
+      headers: {
+        Accept: 'application/json'
+      }
+    }).then(r => {
+      if (!r || !r.ok) throw new Error('rejected');
+      setSent(true);
+    }).catch(() => setErr(true)).then(() => setBusy(false));
+  };
+  if (sent) return /*#__PURE__*/React.createElement(Confirmation, {
+    title: f.confirmTitle,
+    body: f.confirmBody
+  });
+  return /*#__PURE__*/React.createElement("form", {
+    onSubmit: submit,
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '18px',
+      maxWidth: '620px'
+    }
+  }, /*#__PURE__*/React.createElement(Body, {
+    style: {
+      margin: 0
+    }
+  }, f.intro), /*#__PURE__*/React.createElement(Field, {
+    label: f.name,
+    name: "name",
+    required: true,
+    autoComplete: "name"
+  }), /*#__PURE__*/React.createElement(Field, {
+    label: f.email,
+    name: "email",
+    required: true,
+    type: "email",
+    autoComplete: "email"
+  }), /*#__PURE__*/React.createElement(Field, {
+    label: f.org,
+    name: "company",
+    autoComplete: "organization"
+  }), /*#__PURE__*/React.createElement(Field, {
+    label: f.subject,
+    name: "subject",
+    required: true,
+    type: "select",
+    options: f.subjects,
+    selectLabel: c.common.select
+  }), /*#__PURE__*/React.createElement(Field, {
+    label: f.message,
+    name: "message",
+    required: true,
+    type: "textarea",
+    rows: 4,
+    helper: f.messageHelp
+  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    type: "submit",
+    disabled: busy
+  }, busy ? '\u2026' : f.submit)), err && /*#__PURE__*/React.createElement("span", {
+    role: "alert",
+    style: {
+      ...kLabel,
+      textTransform: 'none',
+      fontSize: '15px',
+      fontFamily: 'var(--font-sans)',
+      color: 'var(--lp-selvedge-indigo)'
+    }
+  }, c.footer.formFailed));
+}
+function Contact({
+  c,
+  go
+}) {
+  const t = c.contact;
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Section, {
+    pad: 72
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, t.eyebrow), /*#__PURE__*/React.createElement("h1", {
+    className: "lp-h1",
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '48px',
+      lineHeight: 1.05,
+      letterSpacing: '-0.02em',
+      margin: '24px 0 18px',
+      maxWidth: '16ch'
+    }
+  }, t.h1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '19px'
+    }
+  }, t.standfirst)), /*#__PURE__*/React.createElement(Section, {
+    pad: 64,
+    style: {
+      background: 'var(--surface-card)'
+    }
+  }, /*#__PURE__*/React.createElement(Eyebrow, null, t.directLabel), /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: '660px',
+      marginTop: '18px'
+    }
+  }, t.direct.map((row, i) => /*#__PURE__*/React.createElement(DirectRow, {
+    key: row.k,
+    row: row,
+    first: i === 0
+  })))), /*#__PURE__*/React.createElement(Section, {
+    pad: 72
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, t.formLabel), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '26px'
+    }
+  }, /*#__PURE__*/React.createElement(ContactForm, {
+    c: c
+  }))), /*#__PURE__*/React.createElement(Section, {
+    pad: 72,
+    style: {
+      background: 'var(--surface-card)'
+    }
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, t.routesLabel), /*#__PURE__*/React.createElement("div", {
+    className: "lp-contact-routes",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+      gap: '20px',
+      marginTop: '28px'
+    }
+  }, t.routes.map(r => /*#__PURE__*/React.createElement(RouteCard, {
+    key: r.title,
+    r: r,
+    go: go
+  })))));
+}
+window.LPContact = {
+  Contact
+};
+})();

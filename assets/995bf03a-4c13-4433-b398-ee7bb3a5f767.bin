@@ -1,0 +1,398 @@
+(function(){
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/* global React */
+const {
+  useState
+} = React;
+const {
+  Section,
+  H2,
+  Body,
+  Field,
+  Confirmation
+} = window.LPShared;
+const WH = window.LainePierreDesignSystem_d08fe4;
+const {
+  Button,
+  Eyebrow,
+  LotTag
+} = WH;
+function ChecksField({
+  label,
+  options,
+  value,
+  set
+}) {
+  const toggle = o => {
+    const s = new Set(value);
+    s.has(o) ? s.delete(o) : s.add(o);
+    set([...s]);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '10px'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-label)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)'
+    }
+  }, label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: '8px'
+    }
+  }, options.map(o => {
+    const on = value.includes(o);
+    return /*#__PURE__*/React.createElement("button", {
+      key: o,
+      onClick: () => toggle(o),
+      style: {
+        fontFamily: 'var(--font-mono)',
+        fontSize: '12px',
+        letterSpacing: 'var(--tr-data)',
+        textTransform: 'uppercase',
+        padding: '7px 12px',
+        cursor: 'pointer',
+        borderRadius: 0,
+        border: '1px solid ' + (on ? 'var(--lp-selvedge-indigo)' : 'var(--border-hairline)'),
+        background: on ? 'var(--lp-selvedge-indigo)' : 'transparent',
+        color: on ? 'var(--lp-paper-white)' : 'var(--text-body)'
+      }
+    }, o);
+  })));
+}
+function UploadField({
+  t
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '14px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: '1.5px dashed var(--border-hairline)',
+      padding: '32px',
+      textAlign: 'center',
+      background: 'var(--surface-page)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '12px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      color: 'var(--text-muted)'
+    }
+  }, t.uploadPrompt), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontSize: '13px',
+      color: 'var(--text-muted)',
+      marginTop: '8px'
+    }
+  }, t.uploadSub)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: '8px'
+    }
+  }, t.photoShots.map(s => /*#__PURE__*/React.createElement(LotTag, {
+    key: s,
+    value: s
+  }))));
+}
+function WoolStudy({
+  c,
+  go
+}) {
+  const t = c.woolStudy;
+  const STEPS = t.steps;
+  const [step, setStep] = useState(0);
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  const [checks, setChecks] = useState([]);
+  const [data, setData] = useState({});
+  const setVal = k => e => setData(d => ({
+    ...d,
+    [k]: e.target.value
+  }));
+  const cfg = STEPS[step];
+  const last = step === STEPS.length - 1;
+  const fieldOk = fld => {
+    const v = (data[fld.name || fld.label] || '').trim();
+    if (!v) return false;
+    if (fld.type === 'email') return /.+@.+\..+/.test(v);
+    return true;
+  };
+  const stepOk = s => !s.fields || s.fields.filter(f => f.required).every(fieldOk);
+  const allOk = STEPS.every(stepOk);
+  const submit = async () => {
+    if (busy || !allOk) return;
+    setBusy(true);
+    setErr(false);
+    const ok = await window.LP_submitFormspree(window.LP_ENDPOINTS.FORMSPREE_WOOLSTUDY, {
+      _subject: 'Canadian Wool Study intake',
+      ...data,
+      end_uses: checks.join(', ')
+    });
+    setBusy(false);
+    if (ok) setSent(true);else setErr(true);
+  };
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Section, {
+    pad: 72
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    rule: true
+  }, t.eyebrow), /*#__PURE__*/React.createElement("h1", {
+    className: "lp-h1",
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '58px',
+      lineHeight: 1.02,
+      letterSpacing: '-0.025em',
+      margin: '24px 0 20px'
+    }
+  }, t.h1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '20px'
+    }
+  }, t.intro1), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      marginTop: '18px'
+    }
+  }, t.intro2)), /*#__PURE__*/React.createElement(Section, {
+    dark: true,
+    pad: 72
+  }, /*#__PURE__*/React.createElement(Eyebrow, {
+    onDark: true,
+    rule: true
+  }, t.howLabel), /*#__PURE__*/React.createElement("div", {
+    className: "lp-grid-3",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3, 1fr)',
+      gap: '32px',
+      marginTop: '30px'
+    }
+  }, t.how.map((b, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      borderTop: '1px solid rgba(242,239,232,0.24)',
+      paddingTop: '18px'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '12px',
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-on-dark-muted)'
+    }
+  }, String(i + 1).padStart(2, '0')), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark-muted)',
+      fontSize: '16px',
+      marginTop: '12px'
+    }
+  }, b)))), /*#__PURE__*/React.createElement(Body, {
+    style: {
+      color: 'var(--text-on-dark-muted)',
+      marginTop: '28px',
+      fontSize: '16px'
+    }
+  }, t.notProducerPre, /*#__PURE__*/React.createElement("a", {
+    href: window.LPRouter.href('collaborate', c.code === 'FR' ? 'fr' : 'en'),
+    onClick: e => {
+      e.preventDefault();
+      go && go('collaborate');
+    },
+    style: {
+      color: 'var(--text-on-dark)',
+      textDecoration: 'underline',
+      textUnderlineOffset: '3px',
+      cursor: 'pointer'
+    }
+  }, t.notProducerLink), t.notProducerPost)), /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Eyebrow, {
+    index: "\u2193",
+    rule: true
+  }, t.formLabel), t.faqPre && /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '16px',
+      color: 'var(--text-muted)',
+      marginTop: '18px'
+    }
+  }, t.faqPre, /*#__PURE__*/React.createElement("a", {
+    href: window.LPRouter.href('faq-wool-study', c.code === 'FR' ? 'fr' : 'en'),
+    onClick: e => {
+      e.preventDefault();
+      go && go('faq-wool-study');
+    },
+    style: {
+      color: 'var(--text-accent)',
+      textDecoration: 'underline',
+      textUnderlineOffset: '3px',
+      cursor: 'pointer'
+    }
+  }, t.faqLink), t.faqPost), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '24px',
+      border: 'var(--bd-hairline)',
+      background: 'var(--surface-card)'
+    }
+  }, sent ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '20px'
+    }
+  }, /*#__PURE__*/React.createElement(Confirmation, {
+    body: t.confirmBody
+  })) : err ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '20px'
+    }
+  }, /*#__PURE__*/React.createElement(Confirmation, {
+    body: c.footer.formFailed
+  })) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "lp-steprail",
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: '0',
+      borderBottom: 'var(--bd-hairline)'
+    }
+  }, STEPS.map((s, i) => /*#__PURE__*/React.createElement("button", {
+    key: s.title,
+    onClick: () => setStep(i),
+    style: {
+      flex: '1 1 auto',
+      minHeight: '48px',
+      padding: '14px 10px',
+      cursor: 'pointer',
+      background: i === step ? 'var(--lp-selvedge-indigo)' : 'transparent',
+      color: i === step ? 'var(--lp-paper-white)' : 'var(--text-muted)',
+      border: 'none',
+      borderRight: '1px solid var(--border-soft)',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '12px',
+      letterSpacing: 'var(--tr-data)',
+      textTransform: 'uppercase',
+      whiteSpace: 'nowrap'
+    }
+  }, String(i + 1).padStart(2, '0')))), /*#__PURE__*/React.createElement("div", {
+    className: "lp-wiz-pad",
+    style: {
+      padding: '32px 36px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lp-wiz-head",
+    style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      justifyContent: 'space-between',
+      marginBottom: '22px',
+      flexWrap: 'wrap',
+      gap: '4px'
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontFamily: 'var(--font-sans)',
+      fontWeight: 500,
+      fontSize: '26px',
+      letterSpacing: '-0.015em',
+      margin: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'var(--text-muted)',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '16px',
+      marginRight: '12px'
+    }
+  }, String(step + 1).padStart(2, '0')), cfg.title), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-muted)'
+    }
+  }, c.common.stepOf(step + 1, STEPS.length))), cfg.helper && /*#__PURE__*/React.createElement(Body, {
+    style: {
+      fontSize: '14px',
+      color: 'var(--text-muted)',
+      marginBottom: '20px'
+    }
+  }, cfg.helper), cfg.type === 'upload' ? /*#__PURE__*/React.createElement(UploadField, {
+    t: t
+  }) : /*#__PURE__*/React.createElement("div", {
+    className: "lp-grid-form",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(2, 1fr)',
+      gap: '20px'
+    }
+  }, cfg.fields.map((fld, i) => {
+    const full = fld.type === 'textarea' || fld.type === 'checks';
+    if (fld.type === 'checks') return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: {
+        gridColumn: '1 / -1'
+      }
+    }, /*#__PURE__*/React.createElement(ChecksField, {
+      label: fld.label,
+      options: fld.options,
+      value: checks,
+      set: setChecks
+    }));
+    const key = fld.name || fld.label;
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: full ? {
+        gridColumn: '1 / -1'
+      } : null
+    }, /*#__PURE__*/React.createElement(Field, _extends({}, fld, {
+      value: data[key] || '',
+      onChange: setVal(key),
+      selectLabel: c.common.select
+    })));
+  })), cfg.fields && cfg.fields.some(f => f.required) && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-mono)',
+      fontSize: '11px',
+      letterSpacing: 'var(--tr-data)',
+      color: 'var(--text-muted)',
+      marginTop: '20px'
+    }
+  }, c.common.requiredNote), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      marginTop: '32px',
+      paddingTop: '22px',
+      borderTop: 'var(--bd-hairline)'
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "ghost",
+    disabled: step === 0,
+    onClick: () => setStep(Math.max(0, step - 1))
+  }, c.common.back), last ? /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    onClick: submit,
+    disabled: busy || !allOk
+  }, busy ? '…' : t.submit) : /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    onClick: () => setStep(step + 1),
+    disabled: !stepOk(cfg)
+  }, c.common.next)))))));
+}
+window.LPWoolStudy = {
+  WoolStudy
+};
+})();
