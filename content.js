@@ -1208,7 +1208,7 @@ fr.footer.links.edition = 'Édition limitée';
 en.scarf = {
   eyebrow: 'Scarves',
   h1: 'Anni scarves, from the ends of the warp.',
-  standfirst: 'When a length of Anni comes off the loom too short for a blanket, it becomes a scarf. The same cloth, woven, washed and finished at Val-des-Sources, then merrow-edged on all four sides.',
+  standfirst: 'When a length of Anni comes off the loom too short for a blanket, it becomes a scarf. The same fabric, woven, washed and finished at Val-des-Sources, then merrow-edged on all four sides.',
   badges: ['A short run', 'Two patterns', 'Hand delivered in Toronto and Montréal'],
   by: 'Woven at Val-des-Sources by Laine Pierre',
   patternWord: 'Pattern',
