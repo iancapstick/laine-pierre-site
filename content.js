@@ -1216,7 +1216,7 @@ en.scarf = {
   trust: [
     'Woven, finished and boxed at the mill in Val-des-Sources.',
     'Free hand delivery in Toronto and Montréal on orders placed by 18 December.',
-    '$10 flat shipping anywhere else in Canada.',
+    '$20 flat shipping anywhere else in Canada.',
   ],
   priceLabel: 'Price',
   price: '$145',
@@ -1247,8 +1247,8 @@ en.scarf = {
   shipLabel: 'Delivery',
   ship: [
     ['Toronto and Montréal', 'Hand delivered before Christmas on orders placed by Thursday 18 December. No charge.'],
-    ['Rest of Canada', '$10 flat, shipped from the mill.'],
-    ['After 18 December', 'Orders still ship at $10 flat, but delivery before Christmas is no longer promised.'],
+    ['Rest of Canada', '$20 flat, shipped from the mill.'],
+    ['After 18 December', 'Orders still ship at $20 flat, but delivery before Christmas is no longer promised.'],
   ],
   whyLabel: 'Why Canada only',
   why: 'Tariffs make a single parcel expensive to send across a border and hard to price honestly once duty is added. Buyers outside Canada are better served through the trade route below.',
@@ -1307,7 +1307,7 @@ fr.scarf = {
   trust: [
     'Tissé, fini et emballé à la filature de Val-des-Sources.',
     'Livraison en main propre sans frais à Toronto et à Montréal pour toute commande passée d’ici le 18 décembre.',
-    'Livraison à 10 $ partout ailleurs au Canada.',
+    'Livraison à 20 $ partout ailleurs au Canada.',
   ],
   priceLabel: 'Prix',
   price: '145 $',
@@ -1338,8 +1338,8 @@ fr.scarf = {
   shipLabel: 'Livraison',
   ship: [
     ['Toronto et Montréal', 'Livré en main propre avant Noël pour toute commande passée d’ici le jeudi 18 décembre. Sans frais.'],
-    ['Ailleurs au Canada', '10 $ fixe, expédié depuis la filature.'],
-    ['Après le 18 décembre', 'Les commandes partent toujours à 10 $, mais la livraison avant Noël n’est plus garantie.'],
+    ['Ailleurs au Canada', '20 $ fixe, expédié depuis la filature.'],
+    ['Après le 18 décembre', 'Les commandes partent toujours à 20 $, mais la livraison avant Noël n’est plus garantie.'],
   ],
   whyLabel: 'Pourquoi le Canada seulement',
   why: 'Les tarifs douaniers rendent l’envoi d’un seul colis coûteux à l’étranger et difficile à afficher honnêtement une fois les droits ajoutés. Les acheteurs hors Canada passent par la voie professionnelle ci-dessous.',

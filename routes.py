@@ -98,10 +98,10 @@ SEO = {
 },
 "scarf": {
   "en": ("Anni scarves \u00b7 Canadian wool, $145 | Laine Pierre",
-         "Wool scarves cut from Anni warp ends at Val-des-Sources, Qu\u00e9bec. $145 CAD. Free hand delivery in Toronto and Montr\u00e9al by 18 December; $10 elsewhere in Canada.",
+         "Wool scarves cut from Anni warp ends at Val-des-Sources, Qu\u00e9bec. $145 CAD. Free hand delivery in Toronto and Montr\u00e9al by 18 December; $20 elsewhere in Canada.",
          "Scarves woven from the same Anni cloth as the throws, cut from warp ends too short for a blanket. $145 CAD, two patterns, within Canada."),
   "fr": ("Foulards Anni \u00b7 laine canadienne, 145 $ | Laine Pierre",
-         "Foulards de laine taill\u00e9s en fin de cha\u00eene Anni \u00e0 Val-des-Sources. 145 $ CA. Livraison en main propre \u00e0 Toronto et Montr\u00e9al d\u2019ici le 18 d\u00e9cembre ; 10 $ ailleurs.",
+         "Foulards de laine taill\u00e9s en fin de cha\u00eene Anni \u00e0 Val-des-Sources. 145 $ CA. Livraison en main propre \u00e0 Toronto et Montr\u00e9al d\u2019ici le 18 d\u00e9cembre ; 20 $ ailleurs.",
          "Des foulards tiss\u00e9s dans le m\u00eame tissu Anni que les jet\u00e9s, taill\u00e9s en fin de cha\u00eene. 145 $ CA, deux motifs, au Canada."),
 },
 "collaborate": {
