@@ -57,6 +57,11 @@ const linksFor = () => (window.LP_ENDPOINTS || {}).STRIPE_SCARF || {};
 
 function BuyControl({ t, pattern }) {
   const links = linksFor();
+  /* Three states, and the difference between the last two matters: a pattern
+     whose key was cleared has sold out, while a pattern with no key at all has
+     not opened yet. Collapsing them tells a buyer a brand-new pattern is gone,
+     which is the most expensive sentence on the page. */
+  const listed = Object.prototype.hasOwnProperty.call(links, pattern.id);
   const link = links[pattern.id] || '';
   if (link) {
     return (
@@ -66,11 +71,10 @@ function BuyControl({ t, pattern }) {
       </React.Fragment>
     );
   }
-  const anyOpen = Object.keys(links).some((k) => links[k]);
   return (
     <div className="lp-buy-pending">
-      <p className="lp-buy-pending-t">{anyOpen ? t.goneTitle : t.pendingTitle}</p>
-      <p className="lp-buy-note">{anyOpen ? t.goneBody : t.pendingBody}</p>
+      <p className="lp-buy-pending-t">{listed ? t.goneTitle : t.pendingTitle}</p>
+      <p className="lp-buy-note">{listed ? t.goneBody : t.pendingBody}</p>
     </div>
   );
 }
