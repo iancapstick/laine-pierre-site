@@ -1229,13 +1229,13 @@ en.scarf = {
   pendingTitle: 'The sale has not opened yet.',
   pendingBody: 'Write to info@lainepierre.com and we will tell you when it does.',
   patternsNote: 'Herringbone and houndstooth, cut from the same Anni cloth as the throws. Each is a short run; when a pattern is gone it closes on its own.',
-  galleryLabel: 'The cloth, up close',
+  galleryLabel: 'The fabric, up close',
   closeH2: 'What the blankets left behind.',
   closeBody: 'Each scarf comes off the end of an Anni warp — too short for a blanket, too good to put back in the bin. When the run is gone this page closes.',
   specLabel: 'What arrives',
   spec: [
     ['Size', ''],
-    ['Cloth', 'Anni — the same wool woven for the throws.'],
+    ['Fabric', 'Anni — the same wool woven for the throws.'],
     ['Fibre content', '75% wool / 25% alpaca by mass'],
     ['Warp', '50% alpaca / 50% wool. Natural white, undyed.'],
     ['Weft', '100% wool. Grey.'],
@@ -1364,7 +1364,7 @@ fr.scarf = {
 };
 
 /* Scarves sit under the limited edition in the Cloth group. */
-en.nav.groups[0].items.splice(1, 0, { id: 'scarf', label: 'Scarves', note: 'Anni cloth, $145' });
+en.nav.groups[0].items.splice(1, 0, { id: 'scarf', label: 'Scarves', note: 'Anni fabric, $145' });
 fr.nav.groups[0].items.splice(1, 0, { id: 'scarf', label: 'Foulards', note: 'Tissu Anni, 145 $' });
 en.footer.links.scarf = 'Scarves';
 fr.footer.links.scarf = 'Foulards';
