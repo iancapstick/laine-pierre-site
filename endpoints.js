@@ -43,6 +43,7 @@ window.LP_ENDPOINTS = {
   STRIPE_SCARF: {
     herringbone: 'https://buy.stripe.com/28E00l1Vp9nWb0Be4NfYY04',
     houndstooth: 'https://buy.stripe.com/6oUfZj9nRbw45Gh2m5fYY05',
+    rosepath: 'https://buy.stripe.com/3cI14pbvZas08St5yhfYY07',
   },
 };
 
