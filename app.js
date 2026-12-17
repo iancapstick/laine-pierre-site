@@ -31,6 +31,9 @@ const {
   Scarf
 } = window.LPScarf;
 const {
+  Artist
+} = window.LPArtist;
+const {
   Privacy
 } = window.LPPolicy;
 const {
@@ -204,6 +207,9 @@ function App() {
     c: c,
     go: go
   }), route === 'scarf' && /*#__PURE__*/React.createElement(Scarf, {
+    c: c,
+    go: go
+  }), route === 'artist' && /*#__PURE__*/React.createElement(Artist, {
     c: c,
     go: go
   }), route === 'collaborate' && /*#__PURE__*/React.createElement(Collaborate, {

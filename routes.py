@@ -46,6 +46,10 @@ PATHS = {
         "en": "/faq-canadian-wool-study/",
         "fr": "/fr/faq-etude-laine-canadienne/"
     },
+    "artist": {
+        "en": "/liz-pead/",
+        "fr": "/fr/liz-pead/"
+    },
     "contact": {
         "en": "/contact/",
         "fr": "/fr/nous-joindre/"
@@ -136,6 +140,14 @@ SEO = {
          "Qui est admissible, quoi envoyer, \u00e0 quel co\u00fbt et ce qui vous revient de l\u2019\u00c9tude sur la laine canadienne de Laine Pierre, \u00e0 Val-des-Sources.",
          "Foire aux questions sur l\u2019\u00c9tude sur la laine canadienne : admissibilit\u00e9, quoi envoyer, le parcours d\u2019un \u00e9chantillon et ce qui vous revient."),
 },
+"artist": {
+  "en": ("Liz Pead \u00b7 artist and founder of Laine Pierre",
+         "Canadian landscapes built from recycled hockey gear, wool and thread, and drawings stitched onto metal mesh. Work, biography and CV of the mill\u2019s founder.",
+         "Liz Pead makes Canadian landscape installations from recycled hockey gear, wool and thread, and stitched drawings on metal mesh. She founded Laine Pierre in Val-des-Sources."),
+  "fr": ("Liz Pead \u00b7 artiste et fondatrice de Laine Pierre",
+         "Des paysages canadiens faits d\u2019\u00e9quipement de hockey r\u00e9cup\u00e9r\u00e9, de laine et de fil, et des dessins au fil sur treillis m\u00e9tallique. \u0152uvres, biographie et CV.",
+         "Liz Pead cr\u00e9e des installations de paysages canadiens \u00e0 partir d\u2019\u00e9quipement de hockey r\u00e9cup\u00e9r\u00e9, de laine et de fil. Elle a fond\u00e9 Laine Pierre \u00e0 Val-des-Sources."),
+},
 "contact": {
   "en": ("Contact the mill | Laine Pierre",
          "Laine Pierre, 50 rue Doyon, Val-des-Sources QC. Write to info@lainepierre.com or call (418) 655-3796. The weaving floor is open by appointment.",
@@ -163,6 +175,7 @@ PRIORITY = {
     "wool-study": "0.8",
     "faq-farmers": "0.6",
     "faq-wool-study": "0.6",
+    "artist": "0.7",
     "contact": "0.7",
     "privacy": "0.3"
 }
@@ -176,6 +189,7 @@ ORDER = [
     "wool-study",
     "faq-farmers",
     "faq-wool-study",
+    "artist",
     "contact",
     "privacy"
 ]
@@ -190,6 +204,7 @@ LABELS = {
         "wool-study": "The Canadian Wool Study",
         "faq-farmers": "FAQ for farmers",
         "faq-wool-study": "FAQ · the study",
+        "artist": "Liz Pead \u00b7 artist",
         "contact": "Contact",
         "privacy": "Privacy policy",
         "home": "Overview"
@@ -202,6 +217,7 @@ LABELS = {
         "wool-study": "L’Étude sur la laine canadienne",
         "faq-farmers": "FAQ pour les éleveur·euse·s",
         "faq-wool-study": "FAQ · l’étude",
+        "artist": "Liz Pead · artiste",
         "contact": "Nous joindre",
         "privacy": "Politique de confidentialité",
         "home": "Aperçu"

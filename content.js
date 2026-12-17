@@ -1394,4 +1394,152 @@ en.footer.links.scarf = 'Scarves';
 fr.footer.links.scarf = 'Foulards';
 
 
+
+/* ------------------------------------------------------------------
+   Liz Pead, artist — /liz-pead and /fr/liz-pead.
+
+   A move of lizpeadart.format.com, not a rewrite of it. Her site has a
+   masthead, a grid of work with no captions, a biography and a CV, and
+   nothing else. This carries exactly that and adds no copy of its own:
+   no standfirst, no section introductions, no closing pitch. The words
+   below are hers.
+
+   Order of the grid follows her site. The one DETAIL frame is kept
+   because it is on her site, in the position it holds there.
+   ------------------------------------------------------------------ */
+
+/* Slugs only. Her grid shows no titles, so neither does this one, and
+   the titles read off the Format filenames are therefore not published
+   anywhere a visitor sees — they survive only as alt text, where being
+   approximately right is better than being absent. */
+const LIZ_WORKS = [
+  { slug: 'liz-asquith-saskatchewan', w: [400,700], alt: 'Asquith, Saskatchewan' },
+  { slug: 'liz-daviot-inverness', w: [400,700], alt: 'Daviot, Inverness, Scotland' },
+  { slug: 'liz-hague-sk', w: [400,700], alt: 'Hague, Saskatchewan' },
+  { slug: 'liz-homestead', w: [400,700], alt: 'Homestead' },
+  { slug: 'liz-homestead-detail', w: [400,800,1200], alt: 'Homestead, detail' },
+  { slug: 'liz-nellie-mcclung', w: [400,800,1200], alt: 'Nellie McClung Sowing Seeds in Chatsworth, Ontario, 1873' },
+  { slug: 'liz-nellies-stone-field', w: [400,800,1200], alt: 'Nellie’s Stone Field' },
+  { slug: 'liz-ontario-fields', w: [400,700], alt: 'Ontario Fields' },
+  { slug: 'liz-pearly-watson-go-west', w: [400,800,1200], alt: 'Pearly Watson, Go West' },
+  { slug: 'liz-port-hope', w: [400,800,1200], alt: 'Port Hope' },
+  { slug: 'liz-quarry-fields-chatsworth', w: [400,800,1200], alt: 'Quarry Fields at Chatsworth' },
+  { slug: 'liz-rusty-breezes-wheat-kings', w: [400,800,1200], alt: 'Rusty Breezes, Wheat Kings' },
+  { slug: 'liz-sls-18-snow-skies', w: [400,800,1200], alt: 'Stitched Landscape Series 18, Snow Skies' },
+  { slug: 'liz-sls-24-west-of-barrie', w: [400,800,1200], alt: 'Stitched Landscape Series 24, West of Barrie, Utopia' },
+  { slug: 'liz-sls-27-the-camp', w: [400,800,1200], alt: 'Stitched Landscape Series 27, The Camp' },
+  { slug: 'liz-sls-36-old-deer', w: [400,800,1200], alt: 'Stitched Landscape Series 36, Old Deer, Scotland' },
+  { slug: 'liz-sls-38-sheffield-nb', w: [400,800,1200], alt: 'Stitched Landscape Series 38, Sheffield, New Brunswick' },
+  { slug: 'liz-sls-39-harveys-potato', w: [400,800,1200], alt: 'Stitched Landscape Series 39, Harvey’s Big Potato Fields, Spring Bloom' },
+  { slug: 'liz-sls-43-loth-helmsdale', w: [400,800,1200], alt: 'Stitched Landscape Series 43, Loth, Helmsdale Heath' },
+  { slug: 'liz-sls-44-helmsdale-storm', w: [400,800,1200], alt: 'Stitched Landscape Series 44, Helmsdale back to Loth, Storm Sky' },
+  { slug: 'liz-sls-49-banffshire', w: [400,800,1200], alt: 'Stitched Landscape Series 49, Banffshire, Scotland' },
+  { slug: 'liz-sls-50-galashiels-stow', w: [400,800,1200], alt: 'Stitched Landscape Series 50, Galashiels to Stow' },
+  { slug: 'liz-the-gathering', w: [400,800,1200], alt: 'The Gathering: I saw my reflection in the snow covered hills' },
+  { slug: 'liz-weyburn-farm-saskatchewan', w: [400,800,1200], alt: 'Weyburn Farm, Saskatchewan' },
+  { slug: 'liz-wild-flowers', w: [400,700], alt: 'Wild flowers don’t care where they grow' },
+];
+
+/* Her CV, section for section as she keeps it — including collections
+   and awards under one heading, which is how her page has it. */
+const LIZ_CV = [
+  { heading: 'education', items: [
+    'Ontario College of Art and Design — Bachelor of Fine Art, OCAD Medal Winner, Painting and Drawing 2007. Dean’s List, Honours Distinction.',
+    'New Brunswick College of Craft and Design 1990–1995 — Fabric Surface Design; Diploma in Fine Craft, 1993. Textiles; Diploma in Fine Craft, Director’s List, 1995.',
+  ] },
+  { heading: 'selected exhibitions and residencies', items: [
+    'Feb 9 2019 – May 12, 2019 — Power Play: Hockey in Contemporary Canadian Art. Curated by Jaclyn Meloche and organized by the Art Gallery of Windsor, other dates to be confirmed, catalogue forthcoming with Rodman Hall opening Fall 2019. Touring exhibition with other dates to be confirmed, until 2021.',
+    'Aug 2018 – Jan 2019 — Hard Twist 13: thread, The Gladstone Hotel Annual Textile Art Exhibition. I am the invited artist and was on the jury.',
+    'Sept – Oct 2017 — miniTEX17 juried Textile Triennale of Dansk Tekstillaug (Danish Textile Guild) touring Nikolai Kunst og Design in Kolding DK, Sept 16 – Oct 1, 2018 and Galleri Krebsen in Copenhagen, DK Oct 7th–28, 2018. 3 pieces from Stitched Landscape Series.',
+    'Aug 23 2017 – Jan 8, 2018 — Hard Twist 12: Yarn, The Gladstone Hotel Annual Textile Art Exhibition, 26 pieces from the Stitched Landscape Series.',
+    'Jan 18, 2017 – ongoing — Pussy Hat Project, in support of the Women’s March on Washington on Jan 21st, 2017, I completed 18 by the 21st for the sister march here in Toronto. Still knitting and I am nearing somewhere near 100 going to USA, across Canada and Europe.',
+    'Nov 2016 — “Stitched Landscape Series”, the Gynocratic Art Gallery, online project, curated by Dr. Danielle Hogan.',
+    'Aug 24 – Oct 7 2016 — (un)Defined Spaces, exhibition at Lonsdale Gallery with Patrice Charbonneau. 45 landscape works of stitched drawings on industrial metal meshes.',
+    'July 11–15, 2016 — Heriot Watt University, Scottish School of Textiles, “Advanced Machine Knitting Techniques.” Galashiels, Scottish Borders, Ursula Rautenbach.',
+    'June 21 – 24, 2016 — Weaving and Knitting with Copper Wire. Workshop with Ottawa-area master weaver Sayward Johnson.',
+    'Mar 2016 – Apr 2016 — The Great Canadian Tree Warmer Project at Owl Ridge Acres. Exhibited “The Sweetest Game”. 13 knitted hockey jerseys with stitched crests, installed outside in a Maple Sugar Bush.',
+    'July – Oct 2015 — Parks Canada, Batoche National Historic Site, Batoche Saskatchewan. One-woman exhibition in the gallery at the Visitor’s Centre of “Louis Riel and the Church at Batoche, 1885” and other works.',
+    'November 2014 — World of Threads, Canadian Textile Biennale, Oakville and Mississauga, Nov 1–29. “Louis Riel and The Church at Batoche, 1885”, purchased by the Town of Oakville for the new Sixteen Mile Creek Sports facility.',
+    'Sept – Oct 2014 — miniTEX14, juried Triennale exhibition of the Dansk Tekstillaug (Danish Textile Guild) touring exhibition Nikolai Kunst og Design, Kolding, DK and the Rundetaarn in Copenhagen, DK.',
+    'May 2014 — Textilsetur Islands — Month-long residency in Blonduos exploring history, patterns and materials of Icelandic art and textiles. Awards: Ontario Arts Council International Residency award ($1500), Toronto Arts Council Project Grant ($5000).',
+    'Jan 16 – Feb 28, 2014 — Breaking the Ice, Estevan Art Gallery and Museum, solo exhibition of large-scale recycled hockey gear installation paintings, including “Louis Riel and the Church at Batoche, 1885” and the sound-sculptural piece “Riel on Ice.”',
+    'April 29 2010 – June 10 2010 — “HockeyTown,” Art Gallery of Southwestern Manitoba, Brandon, MB, at the 2009 Mastercard Memorial Cup. Circulated by MacLaren Art Centre, Barrie, ON.',
+  ] },
+  { heading: 'selected publications', items: [
+    'The Hockey News, Matt Larkin (March 13, 2016). Interview about my work and the new work at the Sixteen Mile Arena Complex, “Louis Riel and the Church at Batoche”.',
+    'Toronto Star, Michael Woods, Sports Section, “The Art of Hockey”, pg S4–S5, March 17, 2012.',
+    'The New York Times. How Flin Flon Explains the World: Street Hockey and Bill Barilko. Dave Bidini. Hockey blog, Sept 30, 2010.',
+    'Bidini, Dave + Fraser, Sandra; HOCKEYTOWN / Liz Pead, Liss Platt, Leah Modigliani, 16 pages, MacLaren Art Centre co-published with Art Gallery of Southwestern Manitoba and the Latcham Gallery, 2010. ISBN 978-0-9813871-1-6.',
+    'Toronto Star, E16 Hockey As Art, Galleries Probe the Nation’s Pastime. Peter Goddard, Saturday, December 13th, 2008.',
+  ] },
+  { heading: 'selected collections and awards', items: [
+    'Björninn Hockey, Egilshollin. Reykjavik Iceland',
+    'Skautafélag Akureyrar, Akureyri, Iceland.',
+    'Canadian Embassy to Iceland, Reykjavik, Iceland.',
+    'Chine Drive Public School, Toronto.',
+    'Adam Beck Public School, Toronto, Ontario.',
+    'Clinton St. Public School, Toronto, Ontario.',
+    'IESO, Toronto.',
+    'Paliare Roland, Toronto.',
+    'McCarthy’s, Toronto.',
+    'IcePlex Arena, Winnipeg, Manitoba.',
+    'Skautafélag Reykjavikur, Reykjavík, Iceland.',
+    'The Donovan Collection, St. Michael’s College, University of Toronto.',
+    'Town of Oakville, Sixteen Mile Sports Complex, Oakville, Ontario.',
+    'Mary Diamond Butts Award for Excellence in Embroidery, Craft Ontario (2017)',
+    'Toronto Art Council Project Grant Award $5000.00 (2014)',
+    'Ontario Arts Council International Residency Award $1500.00 (2014)',
+    'National Art Museum of Sport — Honourable Mention, International Juried Sport in Art Competition. Indiana State University at Purdue. (2010)',
+    'OCADU — Medal in Drawing and Painting, BFA, Distinction Honours. (2007)',
+  ] },
+];
+
+en.artist = {
+  name: 'Liz Pead',
+  works: LIZ_WORKS,
+  bioLabel: 'biography',
+  bio: [
+    'Liz Pead graduated from New Brunswick College of Craft and Design in 1993 Fabric Surface Design and 1995 Textiles. In 2007 she completed her BFA at OCADU as the Medal Winner in Drawing and Painting. She makes Canadian landscape installations from just about anything she can get her hands on including recycled hockey gear, wool, thread, and sometimes oil paint. She has a dirty little ink drawing habit.',
+    'Liz plays ice hockey and has spent a lot of time in Iceland, playing hockey and being inspired by the landscape and artists that live there. In October 2013, she completed her Icelandic ‘Hattrick’; all three National Ice Hockey Arenas have her work in their collections. In May 2014, she went to Blönduós, Northern Iceland for a month-long residency at TextileSetur, researching traditional Icelandic materials, techniques and patterning.',
+    'Recent explorations use textile as extended paint, exploring landscapes through drawing with thread on knitted and woven metal substrates. In 2016, Pead attended workshops in Weaving Copper Wire with Sayward Johnson (from Ottawa) and Advanced Machine Knitting Techniques with Ursula Rautenbach (Heriot Watt University, Scottish School of Textiles; Galashiels, Scottish Borders)',
+    'In 2017 she received the Mary Diamond Butts Award from Craft Ontario recognizing Excellence in Embroidery. She travelled to Germany, Austria and Denmark to research textile history and techniques in various institutions.',
+    'Her Toronto studio is in Toronto’s Junction Arts District in Toronto.',
+  ],
+  cvLabel: 'cv',
+  cv: LIZ_CV,
+  email: 'lizpead@gmail.com',
+  phone: '+1-416-994-1602',
+  phoneHref: 'tel:+14169941602',
+  social: [
+    { label: 'Instagram', url: 'https://www.instagram.com/lizpead/' },
+    { label: 'X', url: 'https://twitter.com/lizpead' },
+  ],
+};
+
+fr.artist = {
+  name: 'Liz Pead',
+  works: LIZ_WORKS,
+  bioLabel: 'biographie',
+  bio: [
+    'Liz Pead est diplômée du New Brunswick College of Craft and Design en design de surface textile (1993) et en textiles (1995). En 2007, elle termine son baccalauréat en beaux-arts à l’OCADU, médaillée en dessin et peinture. Elle fait des installations de paysages canadiens à partir de à peu près tout ce qui lui tombe sous la main : équipement de hockey récupéré, laine, fil, et parfois peinture à l’huile. Elle a une petite manie du dessin à l’encre.',
+    'Liz joue au hockey sur glace et a passé beaucoup de temps en Islande, à jouer et à se laisser inspirer par le paysage et par les artistes qui y vivent. En octobre 2013, elle complète son « tour du chapeau » islandais : les trois arénas nationaux ont une de ses œuvres en collection. En mai 2014, elle part un mois en résidence au TextileSetur de Blönduós, dans le nord de l’Islande, pour y étudier les matériaux, les techniques et les motifs traditionnels islandais.',
+    'Ses explorations récentes traitent le textile comme une peinture prolongée, en explorant le paysage par le dessin au fil sur des treillis métalliques tricotés et tissés. En 2016, elle suit des ateliers de tissage de fil de cuivre avec Sayward Johnson (Ottawa) et de techniques avancées de tricot machine avec Ursula Rautenbach (Heriot Watt University, Scottish School of Textiles; Galashiels, Scottish Borders).',
+    'En 2017, elle reçoit le prix Mary Diamond Butts de Craft Ontario, qui souligne l’excellence en broderie. Elle voyage en Allemagne, en Autriche et au Danemark pour y étudier l’histoire et les techniques textiles dans diverses institutions.',
+    'Son atelier torontois se trouve dans le Junction Arts District.',
+  ],
+  cvLabel: 'cv',
+  cv: LIZ_CV,
+  email: 'lizpead@gmail.com',
+  phone: '+1-416-994-1602',
+  phoneHref: 'tel:+14169941602',
+  social: en.artist.social,
+};
+
+/* The founder line in "The mill" pointed at a section of the home page.
+   Point it here instead. */
+en.nav.groups[2].items[1] = { id: 'artist', label: 'Liz Pead, founder', note: 'Her studio practice' };
+fr.nav.groups[2].items[1] = { id: 'artist', label: 'Liz Pead, fondatrice', note: 'Sa pratique d’atelier' };
+en.footer.links.artist = 'Liz Pead, artist';
+fr.footer.links.artist = 'Liz Pead, artiste';
+
 window.LPContent = { en, fr };

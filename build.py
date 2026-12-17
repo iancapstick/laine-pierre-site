@@ -22,6 +22,7 @@ ROUTER    = "0e1f2a3b-4c5d-4e6f-8a9b-0c1d2e3f4a5b"
 APP       = "83946ed0-29d6-4ef9-968a-a5781223ff2f"
 SHOP      = "5c0f71aa-2b43-4d86-9e07-3fa18c6b4d29"   # new: the limited-edition page
 SCARF     = "7d41c8e2-16ba-4f90-8c35-2ab7e9f04d18"   # new: the scarf page
+ARTIST    = "9b5e2d41-c70a-4f83-bd16-28ec45a9f0d3"   # new: Liz Pead, artist
 
 # editable source -> the uuid it replaces in the manifest
 EDITED = {"content.js":   "56a828bf-45f0-4111-be6a-ae612c6d4fbd",
@@ -31,7 +32,7 @@ EDITED = {"content.js":   "56a828bf-45f0-4111-be6a-ae612c6d4fbd",
           "anni.js":      "b3db3074-8304-4dff-b28c-c5f1adf9deb3",
           "lp-router.js": ROUTER}
 # authored as JSX, compiled below
-NEW_JSX = {"shop.jsx": SHOP, "scarf.jsx": SCARF}
+NEW_JSX = {"shop.jsx": SHOP, "scarf.jsx": SCARF, "artist.jsx": ARTIST}
 
 OUT = "deploy"
 meta = json.load(open("manifest_meta.json"))
@@ -42,8 +43,9 @@ tpl = open("template.html", encoding="utf-8").read()
 # the shop module loads after the other page modules and before app
 anchor = '<script src="%s"></script>' % APP
 assert anchor in tpl, "app script tag not found in template"
-tpl = tpl.replace(anchor, '<script src="%s"></script>\n<script src="%s"></script>\n%s'
-                  % (SHOP, SCARF, anchor), 1)
+tpl = tpl.replace(anchor, '<script src="%s"></script>\n<script src="%s"></script>\n'
+                          '<script src="%s"></script>\n%s'
+                  % (SHOP, SCARF, ARTIST, anchor), 1)
 
 stage = "build-stage"; shutil.rmtree(stage, ignore_errors=True); os.makedirs(stage)
 for u in meta: shutil.copy(f"assets/{u}.bin", f"{stage}/{u}.bin")
