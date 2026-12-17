@@ -43,6 +43,20 @@ function Artist({ c, go }) {
 
       <Section pad={64}>
         <h1 className="lp-art-name">{t.name}</h1>
+        {/* The excerpt is lifted straight out of her biography rather than
+            written for the top of the page, so a reader still meets her in
+            her own words and meets the same words again further down. */}
+        <p className="lp-art-excerpt">{t.excerpt}</p>
+        {/* These use the site's own anchor mechanism rather than a bare
+            href="#id": go() updates the URL and scrolls, so the link is
+            shareable and the router never sees a hash it might read as a
+            legacy route. */}
+        <nav className="lp-art-jump" aria-label={t.name}>
+          {t.jump.map(j => (
+            <a key={j.to} href={`#${j.to}`}
+              onClick={(e) => { e.preventDefault(); go && go('artist', j.to); }}>{j.label}</a>
+          ))}
+        </nav>
       </Section>
 
       {/* The grid carries no titles, because hers does not. The titles
@@ -57,6 +71,7 @@ function Artist({ c, go }) {
               <button type="button" className="lp-art-open" aria-label={w.alt}
                 onClick={() => setLb({ index: i })}>
                 <Pic src={`/img/anni/${w.slug}.jpg`} widths={w.w}
+                  width={w.d[0]} height={w.d[1]}
                   sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 560px"
                   alt={w.alt} loading="lazy" decoding="async" />
               </button>
@@ -66,7 +81,7 @@ function Artist({ c, go }) {
       </Section>
 
       <Section pad={64}>
-        <div className="lp-art-two">
+        <div className="lp-art-two" id="liz-biography">
           <h2 className="lp-art-side">{t.bioLabel}</h2>
           <div className="lp-art-prose">
             {t.bio.map((p, i) => <p key={i}>{p}</p>)}
@@ -75,16 +90,9 @@ function Artist({ c, go }) {
       </Section>
 
       <Section pad={64}>
-        <div className="lp-art-two">
+        <div className="lp-art-two" id="liz-cv">
           <h2 className="lp-art-side">{t.cvLabel}</h2>
           <div>
-            <ul className="lp-art-contact" style={{ margin: '0 0 30px' }}>
-              <li><a href={`mailto:${t.email}`}>{t.email}</a></li>
-              <li><a href={t.phoneHref}>{t.phone}</a></li>
-              {t.social.map(s => (
-                <li key={s.label}><a href={s.url} rel="me noopener">{s.label}</a></li>
-              ))}
-            </ul>
             {t.cv.map(sec => (
               <section key={sec.heading} className="lp-art-cvsec">
                 <h3 className="lp-art-cvhead">{sec.heading}</h3>

@@ -920,6 +920,30 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 @media (max-width: 640px) {
   .lp-art-grid { grid-template-columns: 1fr; gap: 34px; }
 }
+
+/* The excerpt and the two jump links under her name. Serif for the
+   excerpt because it is her prose; mono for the links because they are
+   furniture, and should not read as another sentence. */
+.lp-art-excerpt {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2.1vw, 21px);
+  line-height: 1.5;
+  color: var(--text-body);
+  max-width: 54ch;
+  margin: 20px 0 0;
+}
+.lp-art-jump { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 22px; }
+.lp-art-jump a {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: var(--tr-label); text-transform: uppercase;
+  color: var(--link); text-decoration: none;
+  padding-bottom: 3px; border-bottom: 1px solid var(--border-hairline);
+}
+.lp-art-jump a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
+.lp-art-jump a:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 2px; }
+
+/* Anchored sections need room under the sticky header when jumped to. */
+#liz-biography, #liz-cv { scroll-margin-top: 96px; }
 </style>
 </head>
 <body>

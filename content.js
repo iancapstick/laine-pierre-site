@@ -1413,31 +1413,31 @@ fr.footer.links.scarf = 'Foulards';
    anywhere a visitor sees — they survive only as alt text, where being
    approximately right is better than being absent. */
 const LIZ_WORKS = [
-  { slug: 'liz-asquith-saskatchewan', w: [400,700], alt: 'Asquith, Saskatchewan' },
-  { slug: 'liz-daviot-inverness', w: [400,700], alt: 'Daviot, Inverness, Scotland' },
-  { slug: 'liz-hague-sk', w: [400,700], alt: 'Hague, Saskatchewan' },
-  { slug: 'liz-homestead', w: [400,700], alt: 'Homestead' },
-  { slug: 'liz-homestead-detail', w: [400,800,1200], alt: 'Homestead, detail' },
-  { slug: 'liz-nellie-mcclung', w: [400,800,1200], alt: 'Nellie McClung Sowing Seeds in Chatsworth, Ontario, 1873' },
-  { slug: 'liz-nellies-stone-field', w: [400,800,1200], alt: 'Nellie’s Stone Field' },
-  { slug: 'liz-ontario-fields', w: [400,700], alt: 'Ontario Fields' },
-  { slug: 'liz-pearly-watson-go-west', w: [400,800,1200], alt: 'Pearly Watson, Go West' },
-  { slug: 'liz-port-hope', w: [400,800,1200], alt: 'Port Hope' },
-  { slug: 'liz-quarry-fields-chatsworth', w: [400,800,1200], alt: 'Quarry Fields at Chatsworth' },
-  { slug: 'liz-rusty-breezes-wheat-kings', w: [400,800,1200], alt: 'Rusty Breezes, Wheat Kings' },
-  { slug: 'liz-sls-18-snow-skies', w: [400,800,1200], alt: 'Stitched Landscape Series 18, Snow Skies' },
-  { slug: 'liz-sls-24-west-of-barrie', w: [400,800,1200], alt: 'Stitched Landscape Series 24, West of Barrie, Utopia' },
-  { slug: 'liz-sls-27-the-camp', w: [400,800,1200], alt: 'Stitched Landscape Series 27, The Camp' },
-  { slug: 'liz-sls-36-old-deer', w: [400,800,1200], alt: 'Stitched Landscape Series 36, Old Deer, Scotland' },
-  { slug: 'liz-sls-38-sheffield-nb', w: [400,800,1200], alt: 'Stitched Landscape Series 38, Sheffield, New Brunswick' },
-  { slug: 'liz-sls-39-harveys-potato', w: [400,800,1200], alt: 'Stitched Landscape Series 39, Harvey’s Big Potato Fields, Spring Bloom' },
-  { slug: 'liz-sls-43-loth-helmsdale', w: [400,800,1200], alt: 'Stitched Landscape Series 43, Loth, Helmsdale Heath' },
-  { slug: 'liz-sls-44-helmsdale-storm', w: [400,800,1200], alt: 'Stitched Landscape Series 44, Helmsdale back to Loth, Storm Sky' },
-  { slug: 'liz-sls-49-banffshire', w: [400,800,1200], alt: 'Stitched Landscape Series 49, Banffshire, Scotland' },
-  { slug: 'liz-sls-50-galashiels-stow', w: [400,800,1200], alt: 'Stitched Landscape Series 50, Galashiels to Stow' },
-  { slug: 'liz-the-gathering', w: [400,800,1200], alt: 'The Gathering: I saw my reflection in the snow covered hills' },
-  { slug: 'liz-weyburn-farm-saskatchewan', w: [400,800,1200], alt: 'Weyburn Farm, Saskatchewan' },
-  { slug: 'liz-wild-flowers', w: [400,700], alt: 'Wild flowers don’t care where they grow' },
+  { slug: 'liz-asquith-saskatchewan', d: [700,566], w: [400,700], alt: 'Asquith, Saskatchewan' },
+  { slug: 'liz-daviot-inverness', d: [700,522], w: [400,700], alt: 'Daviot, Inverness, Scotland' },
+  { slug: 'liz-hague-sk', d: [700,558], w: [400,700], alt: 'Hague, Saskatchewan' },
+  { slug: 'liz-homestead', d: [700,530], w: [400,700], alt: 'Homestead' },
+  { slug: 'liz-homestead-detail', d: [1000,699], w: [400,800,1200], alt: 'Homestead, detail' },
+  { slug: 'liz-nellie-mcclung', d: [1000,399], w: [400,800,1200], alt: 'Nellie McClung Sowing Seeds in Chatsworth, Ontario, 1873' },
+  { slug: 'liz-nellies-stone-field', d: [1000,788], w: [400,800,1200], alt: 'Nellie’s Stone Field' },
+  { slug: 'liz-ontario-fields', d: [700,560], w: [400,700], alt: 'Ontario Fields' },
+  { slug: 'liz-pearly-watson-go-west', d: [1000,810], w: [400,800,1200], alt: 'Pearly Watson, Go West' },
+  { slug: 'liz-port-hope', d: [1000,805], w: [400,800,1200], alt: 'Port Hope' },
+  { slug: 'liz-quarry-fields-chatsworth', d: [1000,798], w: [400,800,1200], alt: 'Quarry Fields at Chatsworth' },
+  { slug: 'liz-rusty-breezes-wheat-kings', d: [1000,804], w: [400,800,1200], alt: 'Rusty Breezes, Wheat Kings' },
+  { slug: 'liz-sls-18-snow-skies', d: [1000,698], w: [400,800,1200], alt: 'Stitched Landscape Series 18, Snow Skies' },
+  { slug: 'liz-sls-24-west-of-barrie', d: [1000,683], w: [400,800,1200], alt: 'Stitched Landscape Series 24, West of Barrie, Utopia' },
+  { slug: 'liz-sls-27-the-camp', d: [1000,687], w: [400,800,1200], alt: 'Stitched Landscape Series 27, The Camp' },
+  { slug: 'liz-sls-36-old-deer', d: [1000,845], w: [400,800,1200], alt: 'Stitched Landscape Series 36, Old Deer, Scotland' },
+  { slug: 'liz-sls-38-sheffield-nb', d: [1000,642], w: [400,800,1200], alt: 'Stitched Landscape Series 38, Sheffield, New Brunswick' },
+  { slug: 'liz-sls-39-harveys-potato', d: [1000,652], w: [400,800,1200], alt: 'Stitched Landscape Series 39, Harvey’s Big Potato Fields, Spring Bloom' },
+  { slug: 'liz-sls-43-loth-helmsdale', d: [1000,656], w: [400,800,1200], alt: 'Stitched Landscape Series 43, Loth, Helmsdale Heath' },
+  { slug: 'liz-sls-44-helmsdale-storm', d: [1000,666], w: [400,800,1200], alt: 'Stitched Landscape Series 44, Helmsdale back to Loth, Storm Sky' },
+  { slug: 'liz-sls-49-banffshire', d: [1000,682], w: [400,800,1200], alt: 'Stitched Landscape Series 49, Banffshire, Scotland' },
+  { slug: 'liz-sls-50-galashiels-stow', d: [1000,656], w: [400,800,1200], alt: 'Stitched Landscape Series 50, Galashiels to Stow' },
+  { slug: 'liz-the-gathering', d: [1000,748], w: [400,800,1200], alt: 'The Gathering: I saw my reflection in the snow covered hills' },
+  { slug: 'liz-weyburn-farm-saskatchewan', d: [1000,747], w: [400,800,1200], alt: 'Weyburn Farm, Saskatchewan' },
+  { slug: 'liz-wild-flowers', d: [700,555], w: [400,700], alt: 'Wild flowers don’t care where they grow' },
 ];
 
 /* Her CV, section for section as she keeps it — including collections
@@ -1496,6 +1496,8 @@ const LIZ_CV = [
 
 en.artist = {
   name: 'Liz Pead',
+  excerpt: 'Founder of Laine Pierre and a master weaver, she makes Canadian landscape installations from just about anything she can get her hands on including recycled hockey gear, wool, thread, and sometimes oil paint.',
+  jump: [{ to: 'liz-biography', label: 'Full bio' }, { to: 'liz-cv', label: 'CV' }],
   works: LIZ_WORKS,
   bioLabel: 'biography',
   bio: [
@@ -1503,21 +1505,16 @@ en.artist = {
     'Liz plays ice hockey and has spent a lot of time in Iceland, playing hockey and being inspired by the landscape and artists that live there. In October 2013, she completed her Icelandic ‘Hattrick’; all three National Ice Hockey Arenas have her work in their collections. In May 2014, she went to Blönduós, Northern Iceland for a month-long residency at TextileSetur, researching traditional Icelandic materials, techniques and patterning.',
     'Recent explorations use textile as extended paint, exploring landscapes through drawing with thread on knitted and woven metal substrates. In 2016, Pead attended workshops in Weaving Copper Wire with Sayward Johnson (from Ottawa) and Advanced Machine Knitting Techniques with Ursula Rautenbach (Heriot Watt University, Scottish School of Textiles; Galashiels, Scottish Borders)',
     'In 2017 she received the Mary Diamond Butts Award from Craft Ontario recognizing Excellence in Embroidery. She travelled to Germany, Austria and Denmark to research textile history and techniques in various institutions.',
-    'Her Toronto studio is in Toronto’s Junction Arts District in Toronto.',
+    'Her studio is in Toronto’s Junction Arts District.',
   ],
   cvLabel: 'cv',
   cv: LIZ_CV,
-  email: 'lizpead@gmail.com',
-  phone: '+1-416-994-1602',
-  phoneHref: 'tel:+14169941602',
-  social: [
-    { label: 'Instagram', url: 'https://www.instagram.com/lizpead/' },
-    { label: 'X', url: 'https://twitter.com/lizpead' },
-  ],
 };
 
 fr.artist = {
   name: 'Liz Pead',
+  excerpt: 'Fondatrice de Laine Pierre et maître tisserande, elle fait des installations de paysages canadiens à partir de presque tout ce qui lui tombe sous la main : équipement de hockey récupéré, laine, fil, et parfois peinture à l’huile.',
+  jump: [{ to: 'liz-biography', label: 'Biographie complète' }, { to: 'liz-cv', label: 'CV' }],
   works: LIZ_WORKS,
   bioLabel: 'biographie',
   bio: [
@@ -1529,10 +1526,6 @@ fr.artist = {
   ],
   cvLabel: 'cv',
   cv: LIZ_CV,
-  email: 'lizpead@gmail.com',
-  phone: '+1-416-994-1602',
-  phoneHref: 'tel:+14169941602',
-  social: en.artist.social,
 };
 
 /* The founder line in "The mill" pointed at a section of the home page.
