@@ -14,3 +14,29 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Liz Pead's old domains redirect to her page on lainepierre.com.
+# Each domain also has to be a domain alias on the Netlify site.
+[[redirects]]
+  from   = "https://lizpead.com/*"
+  to     = "https://www.lainepierre.com/liz-pead/"
+  status = 301
+  force  = true
+
+[[redirects]]
+  from   = "https://www.lizpead.com/*"
+  to     = "https://www.lainepierre.com/liz-pead/"
+  status = 301
+  force  = true
+
+[[redirects]]
+  from   = "https://lizpeadstudio.com/*"
+  to     = "https://www.lainepierre.com/liz-pead/"
+  status = 301
+  force  = true
+
+[[redirects]]
+  from   = "https://www.lizpeadstudio.com/*"
+  to     = "https://www.lainepierre.com/liz-pead/"
+  status = 301
+  force  = true
