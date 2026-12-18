@@ -14,9 +14,8 @@
       survive a 3:2 landscape crop, so the gallery carries .lp-pdp--tall
       and the shots were cut at 4:5.
 
-   Delivery is the other thing this page has to get right: free hand
-   delivery in Toronto and Montréal before Christmas, $10 flat anywhere
-   else in Canada. That lives in t.trust at the top, where it changes
+   Delivery is the other thing this page has to get right: $25 flat
+   anywhere in Canada. That lives in t.trust at the top, where it changes
    the decision, and in full in t.ship further down.
    ------------------------------------------------------------------ */
 const { useState } = React;
